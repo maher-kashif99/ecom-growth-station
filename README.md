@@ -14,7 +14,7 @@ Static website (HTML/CSS/JS, no build step) with a Supabase database, optional v
 3. **Project Settings > API**: copy the **Project URL** and the **anon public** key into `js/config.js`.
    (The anon key is meant to be public. Never put the `service_role` key in this site.)
 4. **Authentication > Providers > Email**: keep **"Allow new users to sign up"** ON so visitors can create their own accounts at `account.html`. Keep **"Confirm email"** ON so addresses are verified before sign-in.
-5. **Authentication > URL Configuration**: set the **Site URL** to `https://ecomgrowthstation.com` and add `https://ecomgrowthstation.com/account.html` to the **Redirect URLs** list. This makes confirmation and password-reset emails return to the account page.
+5. **Authentication > URL Configuration**: set the **Site URL** to `https://ecomgrowthstation.store` and add `https://ecomgrowthstation.store/account.html` to the **Redirect URLs** list. This makes confirmation and password-reset emails return to the account page.
 6. **Authentication > Users > Add user**: create the admin (email + strong password, tick "Auto confirm"). Visitors can also register themselves at `account.html`; registering does **not** give admin access.
 7. In the SQL Editor run (with the admin's real email):
    ```sql
@@ -32,7 +32,7 @@ Until `js/config.js` is filled in, the forms fall back to opening the visitor's 
 - Video: `media/video/brand-reel.mp4` + `brand-reel-poster.jpg`. Replace with your own video (MP4, H.264 is the safest), or add more `<video>` blocks.
 
 ## 3. Hosting
-Upload the whole folder to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, cPanel). Then in Supabase **Authentication > URL Configuration**, set the Site URL to `https://ecomgrowthstation.com`.
+Upload the whole folder to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, cPanel). Then in Supabase **Authentication > URL Configuration**, set the Site URL to `https://ecomgrowthstation.store`.
 
 ## Contact details used on the site
 Email ecomgrowthstation00547@gmail.com · Phone +92 345 7077263 · Pakistan

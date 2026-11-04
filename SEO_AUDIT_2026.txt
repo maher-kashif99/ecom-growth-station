@@ -19,7 +19,7 @@ LEGEND
            is already coded on all pages.
 [PARTIAL]  HTTP→HTTPS redirect — Included in .htaccess and nginx-security.conf
            templates; not active until you deploy and point DNS.
-[APPLIED]  One preferred hostname enforced — Canonical tags use ecomgrowthstation.com
+[APPLIED]  One preferred hostname enforced — Canonical tags use ecomgrowthstation.store
            on all pages; hreflang="en" set.
 [APPLIED]  Canonical URLs use preferred hostname/protocol — All public pages have
            <link rel="canonical">.

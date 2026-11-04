@@ -1,5 +1,5 @@
 # Ecom Growth Station - robots.txt
-# Canonical domain: https://ecomgrowthstation.com
+# Canonical domain: https://ecomgrowthstation.store
 
 User-agent: *
 Allow: /
@@ -9,4 +9,4 @@ Disallow: /admin.html
 Disallow: /account.html
 
 # Sitemap location
-Sitemap: https://ecomgrowthstation.com/sitemap.xml
+Sitemap: https://ecomgrowthstation.store/sitemap.xml
