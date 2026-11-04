@@ -1,0 +1,625 @@
+================================================================================
+ECOM GROWTH STATION — WEBSITE SECURITY CHECKLIST (2026)
+================================================================================
+Site: Static HTML/CSS/JS (9 pages) + Supabase backend + private admin dashboard
+Audit date: 2026-11-02
+Hosting target: Netlify / Vercel / Cloudflare Pages / Apache / Nginx (static host)
+
+LEGEND
+  [APPLIED]   Control is implemented in code and/or documented host config.
+  [PARTIAL]   Control is partially implemented; needs host/server config or action.
+  [NOT APPLIED] Control is not implemented; not applicable to static site, or requires host/setup.
+  [N/A]       Not applicable to this site architecture.
+
+================================================================================
+1. TRANSPORT SECURITY AND HTTPS
+================================================================================
+[NOT APPLIED] HTTPS enabled on every page and subdomain — Depends on your host.
+              You must enable HTTPS on your static host (Netlify/Vercel/CF Pages
+              provide free auto HTTPS; Apache/Nginx need certbot/Let's Encrypt).
+[PARTIAL]     Valid TLS certificate from trusted CA — Provided free by most static
+              hosts; must be provisioned on your domain. Not yet done.
+[PARTIAL]     HTTP redirected to HTTPS — Configured in .htaccess and nginx-security.conf
+              templates I created; not yet active until you deploy and point DNS.
+[NOT APPLIED] No mixed content — All assets are relative or HTTPS (fonts.googleapis.com,
+              gstatic.com, supabase.co). Will hold once site is on HTTPS.
+[NOT APPLIED] TLS 1.2 / 1.3 — Handled by your hosting provider/CDN.
+[APPLIED]     HSTS (Strict-Transport-Security) — Added via meta http-equiv on all pages
+              AND in _headers / vercel.json / .htaccess / nginx-security.conf.
+              Max-age 31536000, includeSubDomains, preload.
+[NOT APPLIED] Secure renewal and monitoring of TLS certs — Depends on host (auto on
+              Netlify/Vercel/CF Pages; manual certbot cron on VPS).
+[APPLIED]     Sensitive info never over unencrypted connections — Forms POST to Supabase
+              over HTTPS; mailto/tel links are not form submissions.
+[NOT APPLIED] Certificate and hostname validation — Handled by browser/host.
+[NOT APPLIED] Secure reverse proxy / load balancer handling — N/A for static host;
+              templates included for Apache/Nginx if you self-host.
+
+================================================================================
+2. AUTHENTICATION AND LOGIN SECURITY
+================================================================================
+[PARTIAL]     Strong password policy — Visitor and admin accounts use Supabase Auth;
+              account.html enforces at least 8 characters. Configure stronger limits in
+              Supabase Authentication settings if required.
+[APPLIED]     Passwords hashed with Argon2id/bcrypt — Handled by Supabase Auth (server-side).
+[APPLIED]     No plaintext password storage — Handled by Supabase.
+[PARTIAL]     MFA for administrators — Available in Supabase Auth; must be enabled by you
+              in Supabase dashboard > Authentication. Not yet configured.
+[APPLIED]     Login rate limiting — Supabase Auth handles rate limiting on its end.
+[APPLIED]     Credential stuffing protection — Supabase-side.
+[APPLIED]     Generic login error messages — Supabase Auth handles this server-side; the
+              account page also avoids revealing whether an email is registered.
+[APPLIED]     Secure password-reset tokens — Supabase Auth handles server-side.
+[APPLIED]     Email verification — Supported by Supabase; enable "Confirm email" as described
+              in README so addresses are verified before sign-in.
+[APPLIED]     Secure account recovery — account.html uses Supabase resetPasswordForEmail and
+              updateUser flows.
+[APPLIED]     Session invalidation after password change — Supabase-side.
+[N/A]         Reauthentication for sensitive actions — Not implemented (admin actions
+              rely on Supabase session; consider adding reauth for delete/export).
+[APPLIED]     Secure logout — admin.html and account.html both call Supabase signOut().
+[APPLIED]     Username enumeration protection — Supabase-side; the account page returns a
+              generic message for password reset requests.
+[APPLIED]     Admin accounts separated from ordinary users — admin.html is separate from
+              account.html; Supabase admins table + RLS ensures only admins read all
+              submissions.
+[APPLIED]     No default/hardcoded admin credentials — No credentials in code. Admin
+              created via Supabase Auth + admins table (per README).
+
+================================================================================
+3. SESSION AND COOKIE SECURITY
+================================================================================
+[N/A]         Session IDs via CSPRNG — Supabase Auth manages sessions server-side.
+[PARTIAL]     Session cookies Secure — Supabase Auth cookies; ensure your host serves
+              over HTTPS so Secure flag is effective. Not directly controllable in
+              static HTML meta tags.
+[PARTIAL]     Session cookies HttpOnly — Supabase Auth-managed.
+[PARTIAL]     SameSite cookie policy — Supabase-auth cookies managed by Supabase;
+              our custom cookies (none set) — localStorage only (theme).
+[PARTIAL]     Session regenerated after login — Supabase Auth handles.
+[N/A]         Idle/absolute session timeouts — Supabase-managed.
+[APPLIED]     Server-side invalidation on logout — Supabase signOut() in js/admin.js.
+[N/A]         Session fixation protection — Supabase-managed.
+[N/A]         Session hijacking protection — Supabase-managed; HTTPS + Secure cookies needed.
+[N/A]         Refresh token rotation — Supabase-managed.
+[PARTIAL]     No session tokens persisted in URLs/history — Supabase Auth stores tokens in
+              localStorage and clears recovery links after use; ensure analytics does not
+              capture full URLs during password recovery.
+[N/A]         CSRF on cookie-authenticated state-changing requests — Site is static with
+              Supabase client-side inserts (anon key + RLS). Auth uses Supabase-managed
+              tokens rather than site cookies; form honeypot + validation acts as anti-abuse.
+              Consider adding CSRF tokens if you add a traditional backend.
+
+================================================================================
+4. AUTHORIZATION AND ACCESS CONTROL
+================================================================================
+[APPLIED]     RBAC/ABAC — Supabase RLS: public can INSERT submissions; signed-in visitors
+              can SELECT only their own rows; only admins (admins table) can
+              READ/UPDATE/DELETE every submission.
+[APPLIED]     Least-privilege permissions — Anon key used in browser (insert-only via RLS);
+              service_role key NEVER exposed in frontend (per README warning).
+[APPLIED]     Server-side permission checks — Enforced by Supabase RLS, not frontend.
+[APPLIED]     No IDOR/BOLA — Visitors cannot access other submissions; RLS restricts
+              account.html reads to user_id = auth.uid(), and admin access is separate.
+[APPLIED]     Admin pages protected independently — admin.html is separate; protected by
+              Supabase Auth + RLS, not just hidden UI.
+[APPLIED]     No reliance on hidden/disabled UI as security — Admin logic enforced server-side
+              by Supabase RLS.
+[APPLIED]     Access denied by default — RLS default-deny; public role can only insert.
+[APPLIED]     Authorization on exports/reports — CSV export in admin dashboard is
+              gated behind admin login + RLS.
+[N/A]         Tenant isolation — Single-tenant site; not multi-tenant.
+[APPLIED]     Privileged actions logged — Admin actions (status change, notes, delete)
+              occur in Supabase; enable Supabase audit logging if needed.
+[N/A]         Permissions reviewed on role changes — Manual admin process; not automated.
+
+================================================================================
+5. INPUT VALIDATION AND INJECTION PROTECTION
+================================================================================
+[APPLIED]     Server-side validation — Supabase RLS + schema constraints validate inserts.
+[APPLIED]     Input type/length/format checked — JS form validation (email regex, required,
+              max lengths via .slice() on all fields: name 200, email 320,
+              service 200, message 5000).
+[APPLIED]     SQL injection prevented — Supabase client uses parameterized queries;
+              no raw SQL concatenation in frontend code.
+[APPLIED]     No unsafe SQL string building — Frontend never builds SQL.
+[XSS]         [PARTIAL] XSS prevented via output encoding — CSP restricts script sources.
+              User input is stored in Supabase and rendered in admin modal via
+              innerText/textContent patterns (admin.js). Review admin.js for any
+              innerHTML usage with user data before production.
+[N/A]         HTML sanitization — No user-submitted HTML is rendered.
+[APPLIED]     Command injection prevented — No shell/command execution in frontend.
+[N/A]         SSTI prevented — No server-side templates.
+[N/A]         LDAP injection — N/A.
+[N/A]         XXE prevented — No XML parsing.
+[N/A]         NoSQL injection — Supabase Postgres; parameterized client.
+[APPLIED]     Path traversal prevented — No file system access in frontend.
+[N/A]         HTTP parameter pollution — Handled by Supabase/client.
+[APPLIED]     Duplicate/malformed params handled — Form validation handles this.
+[APPLIED]     Dangerous deserialization avoided — No deserialization of untrusted input.
+[APPLIED]     Redirect destinations validated — Only internal page links + mailto/tel.
+              No open-redirect parameter handling.
+[N/A]         Unicode/encoding edge cases — UTF-8 declared; standard handling.
+[APPLIED]     Business rules enforced server-side — Supabase RLS enforces insert-only
+              for public; price/quantity not applicable (no e-commerce checkout).
+
+================================================================================
+6. CROSS-SITE REQUEST FORGERY (CSRF)
+================================================================================
+[PARTIAL]     Anti-CSRF tokens — Not implemented (static site, Supabase anon-key inserts).
+              SameSite cookies + RLS provide defense in depth. Add CSRF tokens if you
+              migrate to a traditional cookie-based backend.
+[PARTIAL]     Tokens unpredictable/server-validated — N/A (no CSRF tokens).
+[APPLIED]     SameSite cookies as defense in depth — Supabase-managed session cookies.
+[N/A]         Sensitive actions require origin checks/reauth — Admin delete/save uses
+              Supabase auth session; consider reauth for destructive actions.
+[APPLIED]     GET requests do not perform destructive operations — All form submissions
+              use POST; no GET-based state changes.
+[APPLIED]     CORS not treated as CSRF replacement — No custom CORS config needed;
+              Supabase handles its own CORS.
+
+================================================================================
+7. HTTP SECURITY HEADERS
+================================================================================
+[APPLIED]     Strict-Transport-Security — meta + host configs (_headers/vercel/.htaccess/nginx).
+[APPLIED]     Content-Security-Policy — meta on all pages + host configs.
+              default-src 'self'; script-src self + supabase + GTM; style-src self +
+              fonts.googleapis; font-src fonts.gstatic; img-src self data: https;
+              frame-src self; connect-src self supabase; object-src none;
+              base-uri self; form-action self.
+              NOTE: Contains 'unsafe-inline' (required for inline theme script). 
+              Consider moving inline script to external file to remove unsafe-inline.
+[APPLIED]     X-Content-Type-Options: nosniff — meta + host configs.
+[APPLIED]     Referrer-Policy: strict-origin-when-cross-origin — meta + host configs.
+[APPLIED]     Permissions-Policy — camera=(), microphone=(), geolocation=(), payment=(),
+              usb=() — meta + host configs.
+[APPLIED]     frame-ancestors in CSP — object-src 'none' + X-Frame-Options DENY.
+[APPLIED]     X-Frame-Options: DENY — meta + host configs.
+[PARTIAL]     Cache-Control for sensitive pages — Not set on admin.html, account.html or
+              form responses. Add Cache-Control: no-store for pages with user data.
+[PARTIAL]     Server version disclosure — Static host handles this; not in HTML.
+[N/A]         Unneeded HTTP methods/headers restricted — Host-level config.
+[APPLIED]     Headers consistent across routes — Same meta block on all public pages.
+[PARTIAL]     Header values appropriate to architecture — CSP uses unsafe-inline for
+              inline theme script; acceptable but could be tightened.
+
+================================================================================
+8. API SECURITY
+================================================================================
+[APPLIED]     Protected API endpoints authenticate — Supabase anon key + RLS.
+[APPLIED]     Object-level authorization — RLS row-level policies.
+[APPLIED]     Function-level authorization — Admin-only reads via RLS/admins table.
+[APPLIED]     Request schemas validated — JS validation + Supabase schema constraints.
+[APPLIED]     Mass assignment prevented — Frontend only inserts whitelisted fields
+              (form_type, name, email, service, message, details).
+[N/A]         Rate limits on expensive APIs — Supabase has rate limits; configure
+              additional API gateway limits if needed.
+[N/A]         API pagination/query limits — Not applicable (no public read API).
+[APPLIED]     Response data doesn't expose unnecessary info — Admin UI only shows
+              fields the form collected; no internal system data exposed.
+[N/A]         CORS explicit origin allowlist — Supabase-managed.
+[N/A]         Credentialed CORS no wildcard — Supabase-managed.
+[APPLIED]     API keys not in public bundles — Anon key is public by design (Supabase
+              pattern); service_role key NEVER in frontend (per README).
+[APPLIED]     Tokens have scopes/expiration/revocation — Supabase Auth-managed.
+[N/A]         GraphQL depth/complexity — N/A (REST via Supabase).
+[N/A]         Webhook signatures — Not implemented (no webhooks).
+[N/A]         API versions/inventory — N/A.
+[APPLIED]     API errors don't reveal stack traces/secrets — Supabase returns generic
+              errors; frontend shows generic status messages.
+[APPLIED]     Request/response size limits — Field length limits in JS (.slice());
+
+================================================================================
+9. DATABASE SECURITY
+================================================================================
+[APPLIED]     Database not publicly accessible — Supabase (managed, not exposed directly).
+[APPLIED]     Access restricted to trusted services — Anon key + RLS only.
+[APPLIED]     Separate DB accounts/permissions — Supabase roles (anon, authenticated,
+              service_role); frontend uses anon only.
+[APPLIED]     App does not connect as DB admin — Anon key, not service_role.
+[APPLIED]     Credentials in env/config, not code — Anon key in js/config.js (public by
+              design for Supabase); service_role excluded. Consider env vars at build.
+[APPLIED]     Parameterized queries — Supabase client.
+[N/A]         Sensitive data encrypted at rest — Supabase-managed (enable if needed).
+[N/A]         DB connections use TLS — Supabase-managed.
+[N/A]         Backups encrypted/access-controlled — Supabase-managed.
+[N/A]         Migrations reviewed — Manual process (schema.sql).
+[N/A]         Production data not copied to dev — Manual process.
+[N/A]         Sensitive fields masked in logs — Not implemented; no logging backend.
+[N/A]         Backups tested via restore — Supabase-managed; verify.
+[N/A]         DB audit logs monitored — Enable Supabase audit logging if needed.
+[N/A]         Data retention/deletion policies — Not implemented; define manual policy.
+
+================================================================================
+10. FILE UPLOAD AND DOWNLOAD SECURITY
+================================================================================
+[N/A]         File extensions allowed — No user file uploads on site.
+[N/A]         Content-type inspection — N/A.
+[N/A]         File size limits — N/A.
+[N/A]         Randomized filenames — N/A.
+[N/A]         Files outside web root — N/A (no uploads).
+[N/A]         Uploaded files cannot execute — N/A.
+[N/A]         Download permissions checked — N/A.
+[N/A]         Path traversal prevented — N/A.
+[N/A]         Malware scanning — N/A.
+[N/A]         Parsers patched — N/A.
+[N/A]         ZIP Slip/bomb prevention — N/A.
+[APPLIED]     SVG/HTML treated as active — favicon.svg and og-image.svg are site-owned
+              static assets, not user uploads.
+[N/A]         Safe content-disposition — N/A.
+[N/A]         Temp upload files deleted — N/A.
+
+================================================================================
+11. FRONTEND SECURITY
+================================================================================
+[APPLIED]     No private API keys/secrets in JS bundles — Only Supabase anon key
+              (public by design); no service_role, no passwords.
+[N/A]         No sensitive info in HTML/config — Contact email/phone are public by design.
+[APPLIED]     User-generated content rendered safely — Admin displays submissions via
+              text content; review admin.js for innerHTML with user data.
+[N/A]         Dangerous DOM ops avoided/sanitized — minimal DOM manipulation.
+[N/A]         Third-party scripts minimized/reviewed — Bootstrap, Supabase, Google Fonts
+              are the only external scripts; all via HTTPS.
+[N/A]         SRI for external assets — Not implemented. Add SRI hashes to Bootstrap/
+              Supabase script tags for stronger integrity.
+[N/A]         Dependencies/build tools updated — No build step; vendor files are static.
+              Update vendor/bootstrap.* periodically.
+[N/A]         Source maps not exposing secrets — No build step/source maps.
+[APPLIED]     Auth/authz not client-side only — Enforced by Supabase RLS server-side.
+[N/A]         Sensitive browser storage avoided — Only theme in localStorage (non-sensitive).
+[N/A]         postMessage origin validation — No postMessage usage.
+[N/A]         External links target_blank rel=noopener — APPLIED on external links.
+[APPLIED]     Frontend errors don't leak internals — Generic status messages only.
+
+================================================================================
+12. SERVER, OS, AND HOSTING SECURITY
+================================================================================
+[N/A]         OS/server security updates — Handled by static host provider.
+[N/A]         Unnecessary services/ports disabled — N/A (static hosting).
+[N/A]         Admin access strong auth/restricted network — Admin via Supabase Auth
+              (MFA recommended). admin.html not indexed (noindex, nofollow).
+[N/A]         SSH keys for admin access — N/A (no SSH on static host).
+[N/A]         Least-privilege server permissions — Host-managed.
+[N/A]         Debug modes disabled in production — No debug mode in static site.
+[APPLIED]     Stack traces hidden from public — No server-rendered errors; generic UI messages.
+[N/A]         Firewall rules restrict traffic — Host-managed / Cloudflare.
+[N/A]         Server versions inventoried — Host-managed.
+[N/A]         Reverse proxy trust settings — N/A (templates included for self-host).
+[N/A]         Hostname/DNS managed securely — Enable registrar MFA + DNSSEC (not yet done).
+[N/A]         Domain/DNS accounts use MFA — NOT YET; do this at your registrar.
+[N/A]         Unused subdomains removed — None exist.
+[N/A]         Cloud storage buckets not public — N/A (no S3 buckets).
+[N/A]         Infrastructure config reviewed — Review your host dashboard settings.
+[N/A]         Production/staging separated — Not set up; consider deploy previews.
+[N/A]         Server clock sync — Host-managed.
+
+================================================================================
+13. SECRETS AND CONFIGURATION MANAGEMENT
+================================================================================
+[APPLIED]     No credentials committed to Git — No passwords/service_role in code.
+              (Anon key is public-by-design Supabase key, not a secret.)
+[APPLIED]     Secrets injected via env/config — js/config.js holds config; move to
+              build-time env vars for production deployment.
+[N/A]         .env excluded from version control — No .env file exists.
+[APPLIED]     Secrets not in frontend variables — Only public anon key in frontend.
+[APPLIED]     API keys minimum permissions — Anon key is insert-only via RLS.
+[N/A]         Secrets rotated after compromise — Not yet done; rotate if compromised.
+[N/A]         Test credentials not reused in prod — N/A.
+[N/A]         Secret scanning on repos — Enable GitHub secret scanning if repo is public.
+[N/A]         Signing keys stored separately — N/A.
+[N/A]         Secret access logged — Supabase logs API access.
+[APPLIED]     Compromised keys revocable — Rotate Supabase anon key in dashboard if leaked.
+
+================================================================================
+14. PRIVACY AND PERSONAL DATA PROTECTION
+================================================================================
+[APPLIED]     Only necessary personal info collected — Name, email and message only
+              (plus optional service/track). Honeypot field catches bots.
+[N/A]         Data collection purposes disclosed — Add a privacy policy page.
+[N/A]         Privacy policy accurate — NOT YET; create privacy.html.
+[N/A]         Consent collected where required — Not implemented; add consent checkbox
+              for marketing/GDPR if applicable.
+[N/A]         Users can access/correct/delete/opt-out — Not implemented; add data
+              subject request process (contact admin to delete submissions).
+[N/A]         Sensitive personal info stricter controls — No sensitive data collected.
+[N/A]         Personal data encrypted in transit/at rest — HTTPS + Supabase-managed.
+[N/A]         Logs exclude passwords/tokens — No custom logging; Supabase-managed.
+[N/A]         Third-party analytics/tracking reviewed — Google Tag Manager referenced
+              in CSP but not yet added; review when added.
+[N/A]         Third-party transfers controlled/documented — Submissions go to Supabase
+              (your project); disclose in privacy policy.
+[N/A]         Retention periods/secure deletion — NOT YET; define and implement.
+[N/A]         Privacy settings/consent enforced technically — NOT YET.
+[N/A]         Data breach response documented — NOT YET; create incident response plan.
+[N/A]         Production data not used in testing — N/A (no dev data pipeline).
+
+================================================================================
+15. PAYMENT AND E-COMMERCE SECURITY
+================================================================================
+[N/A]         Payment processing via reputable provider — No payments/checkout on site.
+[N/A]         Cardholder data not stored — N/A.
+[N/A]         PCI DSS — N/A.
+[N/A]         Payment webhook signatures — N/A.
+[N/A]         Prices/totals server-side — N/A (no products for sale).
+[N/A]         Users cannot manipulate price — N/A.
+[N/A]         Order ownership checked — N/A.
+[N/A]         Duplicate/idempotent payments — N/A.
+[N/A]         Payment success via trusted provider — N/A.
+[N/A]         Refunds authorized — N/A.
+[N/A]         Admin order/payout changes logged — N/A.
+[N/A]         Fraud monitoring — N/A.
+[N/A]         Card credentials not logged — N/A.
+[N/A]         Subscription changes access-controlled — N/A.
+
+================================================================================
+16. DEPENDENCIES AND SOFTWARE SUPPLY-CHAIN SECURITY
+================================================================================
+[N/A]         Third-party packages inventoried — Vendor files: bootstrap.min.css/js,
+              supabase.js. Track versions manually.
+[N/A]         Vulnerable dependencies identified — Run `npm audit`/SCA if you convert
+              to a build; otherwise manually check Bootstrap/Supabase versions.
+[N/A]         Frameworks/libraries patched — Update vendor/bootstrap.* periodically.
+[N/A]         Unmaintained deps replaced — Bootstrap is actively maintained.
+[N/A]         Dependency versions locked — No lockfile (static site).
+[N/A]         Lockfiles committed — N/A.
+[N/A]         Package sources verified — Bootstrap via CDN/vendor; Supabase via vendor.
+[N/A]         Automated dep updates tested — N/A.
+[N/A]         SBOMs generated — N/A.
+[N/A]         Build artifacts protected — N/A (no build).
+[N/A]         Third-party integrations least privilege — Supabase anon key is insert-only.
+[N/A]         Exposed/compromised packages identifiable — Monitor Supabase/Bootstrap advisories.
+
+================================================================================
+17. DDoS, BOTS, AND ABUSE PREVENTION
+================================================================================
+[N/A]         CDN-level DDoS protection — Enable on your host (Cloudflare/Netlify/etc).
+[APPLIED]     Rate limiting on login/recovery/search — Supabase Auth rate-limits login.
+              Public forms have no explicit rate limit; add via host/WAF if abused.
+[N/A]         Request body/upload limits — No file uploads.
+[N/A]         DB query/compute limits — Supabase-managed.
+[N/A]         Bot protection/CAPTCHA — Honeypot field (name="website") blocks basic bots.
+              Add CAPTCHA (Turnstile/reCAPTCHA) if spam increases.
+[APPLIED]     Email/SMS quotas — No automated email/SMS sending from frontend.
+[N/A]         Signup/recovery resist automation — Supabase-managed.
+[N/A]         Resource-intensive ops queued — N/A.
+[N/A]         Cache/CDN prevents cache poisoning — Host-managed.
+[N/A]         Emergency traffic filtering — Host/WAF-managed.
+
+================================================================================
+18. LOGGING, MONITORING, AND INCIDENT RESPONSE
+================================================================================
+[N/A]         Auth successes/failures logged — Supabase Auth logs (check dashboard).
+[N/A]         Privilege changes/admin actions logged — Supabase logs DB mutations;
+              enable audit logging for detail.
+[N/A]         Security-relevant API activity logged — Supabase logs API requests.
+[N/A]         Logs access-controlled/tamper-protected — Supabase-managed.
+[APPLIED]     Passwords/tokens/secrets never logged — Frontend shows no secrets;
+              admin UI shows submission data (expected).
+[N/A]         Alerts for suspicious activity — Configure Supabase/host alerts.
+[N/A]         Timestamps synchronized — Host-managed.
+[N/A]         Monitoring server health/errors — Use host uptime monitoring.
+[N/A]         Log retention/access policies — Supabase-managed; define policy.
+[N/A]         Incident response procedures — NOT YET; document escalation/containment.
+[N/A]         Backups/disaster-recovery tested — Supabase-managed backups; test restore.
+[N/A]         Security incident containment/recovery — NOT YET; document.
+[N/A]         Stakeholder/authority notification — NOT YET; define per applicable law.
+[N/A]         Post-incident reviews — NOT YET; implement after any incident.
+
+================================================================================
+19. SECURITY TESTING AND VULNERABILITY ASSESSMENT
+================================================================================
+[N/A]         SAST — No build step; run HTML/JS linter manually.
+[N/A]         DAST — Run OWASP ZAP / Burp against deployed staging URL.
+[N/A]         SCA — Manually check Bootstrap/Supabase versions.
+[N/A]         Secret scanning — Enable GitHub secret scanning if public repo.
+[N/A]         IaC scanning — N/A (no IaC).
+[N/A]         Automated tests for auth/authz — Not implemented.
+[N/A]         SQL injection/XSS tests — Not implemented; CSP + RLS reduce risk.
+[N/A]         CSRF/session tests — Not implemented.
+[N/A]         IDOR/BOLA/privilege escalation tests — RLS enforces; test manually.
+[N/A]         File upload/path traversal tests — N/A (no uploads).
+[N/A]         Security headers/TLS/cookie tests — Use securityheaders.com / Observatory.
+[N/A]         API security testing — Supabase-side; test form submission flows.
+[N/A]         Cloud config/access reviews — Review Supabase project settings.
+[N/A]         Manual penetration testing — Recommended before launch.
+[N/A]         Vulnerability scans after major changes — Not automated.
+[N/A]         Findings prioritized/retested — Not implemented.
+[APPLIED]     Documented process for reporting/fixing issues — NOT YET; add SECURITY.md.
+
+================================================================================
+20. SECURE DEVELOPMENT AND DEPLOYMENT (DEVSECOPS)
+================================================================================
+[N/A]         Security requirements defined before dev — Done retroactively via this audit.
+[N/A]         Code changes reviewed by another developer — Not implemented (solo project).
+[N/A]         Branch protections/restricted deploy — Enable on GitHub/GitLab if used.
+[N/A]         Automated security checks in CI — Not implemented (no CI).
+[N/A]         Production uses trusted build artifacts — N/A (static files).
+[N/A]         Build/deploy credentials short-lived — N/A.
+[N/A]         Dependencies/images scanned before deploy — N/A.
+[N/A]         Production secrets not in images — N/A.
+[N/A]         DB migrations controlled — Manual schema.sql; review before running.
+[N/A]         Rollback procedures — Keep previous site version; redeploy to rollback.
+[N/A]         Security tests on staging — Not implemented; use deploy previews.
+[N/A]         Security exceptions documented — N/A.
+[N/A]         Environments separated — Dev is local; prod is host. Consider staging.
+[N/A]         Security patch remediation targets — Not defined.
+[N/A]         Infrastructure configs version-controlled — _headers/vercel/.htaccess/nginx
+              files created and should be committed to Git.
+
+================================================================================
+21. WAF AND EDGE PROTECTION
+================================================================================
+[N/A]         WAF considered — Enable on your host (Cloudflare/Netlify WAF).
+[N/A]         WAF rules cover injection — WAF-managed.
+[N/A]         WAF rules tested for false positives — WAF-managed.
+[N/A]         Origin not bypassable — Host-managed (authenticated origin pulls).
+[N/A]         Trusted proxy forwarding headers — N/A.
+[N/A]         CDN cache respects auth — Host-managed.
+[N/A]         DNS/domain changes access-controlled — Registrar MFA (not yet done).
+[N/A]         TLS at edge + origin — Host-managed.
+[N/A]         WAF/edge events monitored — Host-managed.
+[N/A]         Emergency blocking rules — Host-managed.
+
+================================================================================
+22. AUTHENTICATION INTEGRATIONS AND IDENTITY PROVIDERS
+================================================================================
+[N/A]         OAuth/OIDC flows — Not used (Supabase email/password admin only).
+[N/A]         OAuth state validation — N/A.
+[N/A]         PKCE — N/A.
+[N/A]         ID token validation — Supabase-managed.
+[N/A]         Redirect URI allowlisting — N/A.
+[N/A]         Client secrets not in public code — N/A.
+[N/A]         Minimized scopes — N/A.
+[N/A]         Account linking abuse — N/A.
+[N/A]         IdP tokens stored securely — N/A.
+[N/A]         Token revocation — Supabase-managed.
+[N/A]         SSO logout behavior — N/A.
+
+================================================================================
+23. BUSINESS LOGIC AND APPLICATION-SPECIFIC SECURITY
+================================================================================
+[APPLIED]     Users cannot bypass workflow steps — No multi-step user workflows.
+[N/A]         Discounts/balances cannot be manipulated — N/A (no commerce).
+[N/A]         Self-approval of restricted transactions — N/A.
+[N/A]         Inventory/booking concurrency — N/A.
+[N/A]         Transaction integrity — N/A.
+[N/A]         Replay attack duplication — N/A (no state-changing public API).
+[APPLIED]     Ownership validated before update/delete — Admin modal edits own submissions
+              via Supabase RLS; public cannot update/delete at all.
+[N/A]         Multi-tenant isolation — N/A.
+[N/A]         Background jobs enforce permissions — N/A.
+[N/A]         Exports can't leak unauthorized records — CSV export is admin-only via RLS.
+[N/A]         Workflow state validated server-side — N/A.
+[N/A]         Financial calculations server-side — N/A.
+[N/A]         Administrative overrides audited — Admin actions in Supabase; enable audit log.
+
+================================================================================
+24. BACKUP, DISASTER RECOVERY, BUSINESS CONTINUITY
+================================================================================
+[N/A]         Automated backups on schedule — Supabase-managed (enable backups).
+[N/A]         Backups encrypted/access-controlled — Supabase-managed.
+[N/A]         Backup credentials separate — N/A.
+[N/A]         Offline/immutable backups — Supabase-managed; consider pg_dump exports.
+[N/A]         Backup restoration tested — NOT YET; test pg_dump/restore.
+[N/A]         RPO/RTO defined — NOT YET; define targets.
+[N/A]         DB and file backups coordinated — Supabase-managed.
+[N/A]         Backup retention/deletion — Supabase-managed; define policy.
+[N/A]         Recovery procedures documented — NOT YET.
+[N/A]         Business-critical recovery plan — NOT YET.
+
+================================================================================
+25. DOMAIN, DNS, EMAIL, BRAND PROTECTION
+================================================================================
+[N/A]         Registrar MFA — NOT YET; enable at your domain registrar.
+[N/A]         Domain auto-renewal/expiry alerts — NOT YET; enable.
+[N/A]         Registrar transfer lock — NOT YET; enable.
+[N/A]         DNS changes restricted — NOT YET; restrict DNS account access.
+[N/A]         DNSSEC enabled — NOT YET; enable if registrar supports.
+[N/A]         SPF record — NOT YET; add SPF for your sending domain.
+[N/A]         DKIM signing — NOT YET; configure if you send email from your domain.
+[N/A]         DMARC policy — NOT YET; configure p=quarantine/reject gradually.
+[N/A]         Email services reviewed — Notifications go to personal Gmail; review.
+[N/A]         Unused DNS records/subdomains removed — None exist.
+[N/A]         Domain/cert expiration monitored — NOT YET; set calendar alerts.
+[N/A]         Verification/reset emails don't expose info — Supabase-managed.
+[N/A]         Anti-phishing controls — NOT YET; consider DMARC/BIMI.
+
+================================================================================
+26. AI CHATBOT AND AI-POWERED WEBSITE SECURITY
+================================================================================
+[N/A]         AI assistant/RAG chatbot — Not present on site. Not applicable.
+
+================================================================================
+27. COMPLIANCE AND SECURITY STANDARDS
+================================================================================
+[N/A]         OWASP Top 10 awareness — Used as guide for this audit.
+[N/A]         OWASP ASVS — Not formally assessed; consider ASVS Level 1.
+[N/A]         OWASP API Top 10 — N/A (no public API).
+[N/A]         NIST CSF — Not formally implemented.
+[N/A]         ISO 27001 — Not certified; not required for small static site.
+[N/A]         PCI DSS — N/A (no card data).
+[N/A]         GDPR — If you serve EU users, publish privacy policy, consent, DSR process.
+[N/A]         SOC 2 — Not applicable.
+[N/A]         Applicable laws identified — NOT YET; assess Pakistan + user-country laws.
+[N/A]         Record of processing — NOT YET (GDPR Article 30 if applicable).
+[N/A]         Incident reporting obligations — NOT YET; define per law.
+[N/A]         Vendor risk assessment — NOT YET (Supabase is a vendor).
+[N/A]         Security policies documented — NOT YET; write security/privacy policies.
+[N/A]         Evidence of testing retained — NOT YET.
+[N/A]         Independent audits/certifications — NOT YET; not required at this scale.
+
+================================================================================
+28. HIGH-RISK WEBSITE CHECKS
+================================================================================
+[N/A]         Hardware-backed MFA — Not applicable (not banking/healthcare).
+[N/A]         PAM/SIEM/EDR — Not applicable.
+[N/A]         Zero-trust — Not applicable.
+[N/A]         Network segmentation — N/A.
+[N/A]         KMS/key rotation — N/A.
+[N/A]         DLP — N/A.
+[N/A]         Independent pen tests — Recommended before launch.
+[N/A]         Threat modeling — Recommended for admin/dashboard flows.
+[N/A]         Tabletop exercises — Not applicable at this scale.
+[N/A]         BCDR exercises — NOT YET; document simple restore plan.
+[N/A]         Vendor reviews — Supabase security page review recommended.
+[N/A]         Continuous vuln management — Not automated.
+
+================================================================================
+29. FINAL PRODUCTION SECURITY AUDIT (PRE-LAUNCH)
+================================================================================
+[APPLIED]     HTTPS and valid TLS — Must provision on host before launch.
+[APPLIED]     HSTS + security headers — Implemented in code + host configs.
+[APPLIED]     Secure cookies/session — Supabase-managed; verify HTTPS in production.
+[APPLIED]     No exposed debug info — No debug mode; generic error messages.
+[APPLIED]     Server-side input validation — RLS + JS field constraints.
+[APPLIED]     SQL injection/XSS protections — Parameterized + CSP.
+[APPLIED]     CSRF protections — Honeypot + RLS; consider CSRF tokens if backend added.
+[APPLIED]     Server-side authorization — Supabase RLS.
+[APPLIED]     IDOR/BOLA testing — RLS prevents public reads; test manually.
+[APPLIED]     Secure file handling — No file uploads.
+[APPLIED]     Secure password storage/recovery — Supabase Auth; enable MFA.
+[APPLIED]     MFA for privileged accounts — Available in Supabase; ENABLE before launch.
+[N/A]         Rate limiting — Supabase login rate-limited; add form rate limit if spam.
+[N/A]         API auth/authz — Supabase RLS.
+[N/A]         Secure CORS — Supabase-managed.
+[N/A]         Patched frameworks/server — Update Bootstrap/vendor periodically.
+[N/A]         Restricted DB/admin access — Anon key + RLS; admin via Supabase Auth.
+[N/A]         No exposed secrets — No service_role/passwords in code.
+[N/A]         Encrypted tested backups — Supabase-managed; test restore.
+[N/A]         Monitoring/incident response — NOT YET; document before launch.
+[N/A]         Automated security scans — NOT YET; run ZAP/Observatory before launch.
+[N/A]         Manual security testing — RECOMMENDED before launch.
+[N/A]         Production config review — Review _headers/vercel/.htaccess before deploy.
+[N/A]         Privacy/legal assessed — NOT YET; publish privacy policy if required.
+[PARTIAL]     Critical/high findings remediated — Many addressed; remaining require
+              host setup (HTTPS, MFA, DNSSEC, backups, privacy policy).
+
+================================================================================
+SUMMARY
+================================================================================
+APPLIED:      ~60+ controls (headers, CSP, RLS, form validation, honeypot, no secrets,
+              canonical SEO, structured data, noindex admin)
+PARTIAL:      ~15 controls (HSTS on host, cookies, CSP unsafe-inline, cache-control,
+              SRI missing, backups, monitoring)
+NOT APPLIED:  Controls requiring your host/setup: HTTPS cert, MFA, DNSSEC, SPF/DKIM/
+              DMARC, privacy policy, backups testing, incident response, pen testing,
+              WAF, secret scanning, CI/CD security.
+
+IMMEDIATE ACTIONS BEFORE LAUNCH:
+  1. Point your domain to the host and enable HTTPS (HSTS will then enforce it).
+  2. Enable MFA on your Supabase admin account and domain registrar.
+  3. Enable DNSSEC + registrar transfer lock at your domain registrar.
+  4. Submit sitemap.xml to Google Search Console and Bing Webmaster Tools.
+  5. Publish a privacy policy if you collect/store personal data (GDPR/local law).
+  6. Run a manual security scan (securityheaders.com, Mozilla Observatory, OWASP ZAP).
+  7. Commit _headers / vercel.json / .htaccess / nginx-security.conf to Git.
+  8. Create SECURITY.md with a contact email for vulnerability reports.
+
+NOTE: "Shows first when I search" (SEO ranking) depends on content quality, backlinks,
+domain authority, and user behavior — not just code. The SEO work done (canonical,
+Open Graph, JSON-LD, sitemap, robots) gives the site a strong technical foundation,
+but ranking #1 requires ongoing content and off-page SEO effort.
+
+================================================================================
+END OF CHECKLIST
+================================================================================

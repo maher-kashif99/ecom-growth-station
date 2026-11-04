@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="language" content="English">
+  <meta name="theme-color" content="#0b1220">
+  <title>Your Account | Ecom Growth Station</title>
+  <meta name="description" content="Sign in or create a free Ecom Growth Station account to track the enquiries you send us.">
+  <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>try{if(localStorage.getItem('egs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/account.css" rel="stylesheet">
+
+  <!-- Security headers (defense in depth; also configure on your host) -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+</head>
+<body>
+<div class="bar bar-top"></div>
+<div class="bar bar-bottom"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<header class="site-nav" id="siteNav">
+  <a href="index.html" class="nav-logo">EGS<small>Ecom Growth Station</small></a>
+  <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="academy.html">Academy</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="join.html">Join Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="account.html" class="active">Account</a></li><li><a href="hire.html" class="nav-cta">Hire Us</a></li></ul>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to day view"><span class="theme-icon">&#9788;</span><span class="theme-label">Day view</span></button>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<section class="page-hero">
+  <canvas id="orbCanvas" data-x="0.82" data-y="0.5"></canvas>
+  <div class="container">
+    <p class="eyebrow">Your Account</p>
+    <h1>Keep Every Enquiry In One Place.</h1>
+    <p class="lead">Create a free account to keep a record of the messages you send us, check their status and come back to them at any time.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container account-shell">
+    <div id="notConfigured" class="callout" hidden>
+      Accounts are not connected yet. Open <code>js/config.js</code> and add your Supabase Project URL and anon key (see <code>README.md</code>).
+    </div>
+
+    <!-- Signed out: sign in / create account -->
+    <div id="authView" hidden>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <form id="loginForm" class="form-card auth-card" novalidate>
+            <p class="eyebrow">Welcome back</p>
+            <h2 class="auth-title">Sign in</h2>
+            <p class="auth-sub">See the enquiries you have sent and check their progress.</p>
+            <label class="lbl" for="loginEmail">Email address</label>
+            <input id="loginEmail" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="username" required>
+            <label class="lbl" for="loginPass">Password</label>
+            <input id="loginPass" name="password" type="password" class="form-control" placeholder="Your password" autocomplete="current-password" required>
+            <div class="auth-actions">
+              <button class="btn btn-glow" type="submit" id="loginBtn">Sign In</button>
+              <button class="link-btn" type="button" id="forgotBtn">Forgot password?</button>
+            </div>
+            <span class="form-status" id="loginStatus" role="status" aria-live="polite"></span>
+          </form>
+        </div>
+
+        <div class="col-lg-6">
+          <form id="signupForm" class="form-card auth-card" novalidate>
+            <p class="eyebrow">New here</p>
+            <h2 class="auth-title">Create an account</h2>
+            <p class="auth-sub">It takes a minute and is completely free. No password to remember for sending an enquiry, but an account keeps your history together.</p>
+            <label class="lbl" for="signupName">Full name</label>
+            <input id="signupName" name="full_name" type="text" class="form-control" placeholder="Your name" autocomplete="name" maxlength="120" required>
+            <label class="lbl" for="signupEmail">Email address</label>
+            <input id="signupEmail" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+            <label class="lbl" for="signupPass">Password</label>
+            <input id="signupPass" name="password" type="password" class="form-control" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+            <label class="lbl" for="signupPass2">Confirm password</label>
+            <input id="signupPass2" name="password_confirm" type="password" class="form-control" placeholder="Type it again" autocomplete="new-password" required>
+            <div class="auth-actions">
+              <button class="btn btn-glow" type="submit" id="signupBtn">Create Account</button>
+            </div>
+            <span class="form-status" id="signupStatus" role="status" aria-live="polite"></span>
+            <p class="auth-note">We store your name and email only to manage your enquiries. We never sell your details.</p>
+          </form>
+        </div>
+      </div>
+      <p class="auth-note account-wide-note">You can still send us a message without an account. Enquiries sent while signed in are added to your account automatically.</p>
+    </div>
+
+    <!-- Signed in: account dashboard -->
+    <div id="accountView" hidden>
+      <div class="account-head">
+        <div class="account-avatar" id="accountAvatar" aria-hidden="true">EG</div>
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2 class="auth-title" id="accountName">Your account</h2>
+          <p class="account-email" id="accountEmail"></p>
+          <p class="account-email" id="accountSince"></p>
+        </div>
+        <button id="logoutBtn" class="btn-mini" type="button">Log out</button>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4"><div class="stat-tile"><strong id="acTotal">0</strong><span>Total enquiries</span></div></div>
+        <div class="col-6 col-md-4"><div class="stat-tile"><strong id="acOpen">0</strong><span>Open</span></div></div>
+        <div class="col-6 col-md-4"><div class="stat-tile"><strong id="acClosed">0</strong><span>Closed</span></div></div>
+      </div>
+
+      <div class="account-panel mb-4">
+        <div class="account-panel-head">
+          <h3>Your enquiries</h3>
+          <button id="refreshBtn" class="btn-mini" type="button">Refresh</button>
+        </div>
+        <p id="enqStatus" class="note" role="status" aria-live="polite"></p>
+        <div id="enqEmpty" class="account-empty" hidden>
+          <p>You have not sent an enquiry from this account yet.</p>
+          <div class="cta-row center-row"><a href="contact.html" class="btn-solid">Contact Us</a><a href="hire.html" class="btn-ghost">Hire Us</a></div>
+        </div>
+        <div class="table-wrap" id="enqTableWrap" hidden>
+          <table class="account-table">
+            <thead><tr><th>Date</th><th>Type</th><th>Service</th><th>Message</th><th>Status</th></tr></thead>
+            <tbody id="enqBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="account-panel">
+            <h3>Change your password</h3>
+            <p class="auth-sub">Use at least 8 characters. You will stay signed in on this device.</p>
+            <form id="passwordForm" novalidate>
+              <label class="lbl" for="newPassword">New password</label>
+              <input id="newPassword" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+              <label class="lbl" for="newPassword2">Confirm new password</label>
+              <input id="newPassword2" type="password" class="form-control" autocomplete="new-password" required>
+              <div class="auth-actions"><button class="btn btn-glow" type="submit" id="passwordBtn">Update Password</button></div>
+              <span class="form-status" id="passwordStatus" role="status" aria-live="polite"></span>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="account-panel">
+            <h3>Need help?</h3>
+            <p class="auth-sub">Questions about an enquiry or your account? We are happy to help.</p>
+            <ul class="account-links">
+              <li><a href="mailto:ecomgrowthstation00547@gmail.com">ecomgrowthstation00547@gmail.com</a></li>
+              <li><a href="tel:+923457077263">+92 345 7077263</a></li>
+              <li><a href="contact.html">Contact page</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password recovery link -->
+    <div id="recoveryView" hidden>
+      <form id="recoveryForm" class="form-card auth-card recovery-card" novalidate>
+        <p class="eyebrow">Password reset</p>
+        <h2 class="auth-title">Choose a new password</h2>
+        <p class="auth-sub">Enter a new password for your account. You can use it the next time you sign in.</p>
+        <label class="lbl" for="recoveryPass">New password</label>
+        <input id="recoveryPass" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+        <label class="lbl" for="recoveryPass2">Confirm new password</label>
+        <input id="recoveryPass2" type="password" class="form-control" autocomplete="new-password" required>
+        <div class="auth-actions"><button class="btn btn-glow" type="submit" id="recoveryBtn">Save New Password</button></div>
+        <span class="form-status" id="recoveryStatus" role="status" aria-live="polite"></span>
+        <p class="auth-note"><a href="account.html">Back to sign in</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Ecom Growth Station</div>
+        <p>An experienced e-commerce team (5–7 years) that manages marketplace accounts, processes orders, hunts products, assists with LLC &amp; LTD formation and teaches digital commerce skills.</p>
+      </div>
+      <div class="col-6 col-lg-2"><h5>Company</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="academy.html">Academy</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="join.html">Join Us</a></li></ul></div>
+      <div class="col-6 col-lg-3"><h5>Work With Us</h5><ul>
+        <li><a href="hire.html">Hire Us</a></li><li><a href="hire.html#task">Give Us Your Work</a></li><li><a href="academy.html#enroll">Enroll in the Academy</a></li><li><a href="contact.html">Contact</a></li><li><a href="account.html">My Account</a></li></ul></div>
+      <div class="col-lg-3"><h5>Contact</h5><ul>
+        <li><a href="mailto:ecomgrowthstation00547@gmail.com">ecomgrowthstation00547@gmail.com</a></li><li><a href="tel:+923457077263">+92 345 7077263</a></li><li>Pakistan</li></ul></div>
+    </div>
+    <div class="footer-bottom">&copy; <span class="js-year"></span> Ecom Growth Station. All rights reserved. &middot; <a href="admin.html">Admin</a><br>
+    LLC &amp; LTD services are formation assistance and administrative coordination, not legal or tax advice. We do not guarantee sales or income; all engagement terms are agreed in writing.</div>
+  </div>
+</footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

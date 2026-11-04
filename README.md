@@ -1,25 +1,29 @@
 # Ecom Growth Station: website
 
-Static website (HTML/CSS/JS, no build step) with a Supabase database and a private admin dashboard.
+Static website (HTML/CSS/JS, no build step) with a Supabase database, optional visitor accounts and a private admin dashboard.
 
 ## Pages
-`index.html` Home · `services.html` · `academy.html` · `team.html` · `gallery.html` (video + photos) · `hire.html` (hire us / give us work) · `join.html` · `contact.html` · `admin.html` (private)
+`index.html` Home · `services.html` · `academy.html` · `team.html` · `gallery.html` (video + photos) · `hire.html` (hire us / give us work) · `join.html` · `contact.html` · `account.html` (visitor sign-up, sign-in and enquiry history) · `admin.html` (private)
 
 ## 1. Connect Supabase (5 minutes)
 1. Create a project at https://supabase.com.
-2. Open **SQL Editor**, paste all of `supabase/schema.sql`, click **Run**. This creates the `submissions` table (every form on the site saves here) and the `admins` table, with Row Level Security:
+2. Open **SQL Editor**, paste all of `supabase/schema.sql`, click **Run**. This creates the `submissions` table (every form on the site saves here), the `profiles` table (visitor accounts) and the `admins` table, with Row Level Security:
    - the public can only **insert** enquiries,
-   - only users listed in `admins` can read, update or delete them.
+   - signed-in visitors can read enquiries submitted by their own account,
+   - only users listed in `admins` can read, update or delete every enquiry.
 3. **Project Settings > API**: copy the **Project URL** and the **anon public** key into `js/config.js`.
    (The anon key is meant to be public. Never put the `service_role` key in this site.)
-4. **Authentication > Providers > Email**: turn **off** "Allow new users to sign up" so strangers cannot create accounts.
-5. **Authentication > Users > Add user**: create the admin (email + strong password, tick "Auto confirm").
-6. In the SQL Editor run (with the admin's real email):
+4. **Authentication > Providers > Email**: keep **"Allow new users to sign up"** ON so visitors can create their own accounts at `account.html`. Keep **"Confirm email"** ON so addresses are verified before sign-in.
+5. **Authentication > URL Configuration**: set the **Site URL** to `https://ecomgrowthstation.com` and add `https://ecomgrowthstation.com/account.html` to the **Redirect URLs** list. This makes confirmation and password-reset emails return to the account page.
+6. **Authentication > Users > Add user**: create the admin (email + strong password, tick "Auto confirm"). Visitors can also register themselves at `account.html`; registering does **not** give admin access.
+7. In the SQL Editor run (with the admin's real email):
    ```sql
    insert into public.admins (user_id, email)
    select id, email from auth.users where email = 'ADMIN_EMAIL_HERE';
    ```
-7. Open `admin.html`, sign in, and you will see every enquiry: search, filter by form type and status, open details, add private notes, mark contacted/closed, email or WhatsApp the person, export CSV.
+8. Open `admin.html`, sign in, and you will see every enquiry: search, filter by form type and status, open details, add private notes, mark contacted/closed, email the person, export CSV.
+
+Visitors who create an account can sign in at `account.html`, see the enquiries they submitted while signed in, check their status and change their password. Password-reset emails are available from the sign-in form.
 
 Until `js/config.js` is filled in, the forms fall back to opening the visitor's mail app (addressed to ecomgrowthstation00547@gmail.com), so nothing breaks.
 
@@ -28,7 +32,7 @@ Until `js/config.js` is filled in, the forms fall back to opening the visitor's 
 - Video: `media/video/brand-reel.mp4` + `brand-reel-poster.jpg`. Replace with your own video (MP4, H.264 is the safest), or add more `<video>` blocks.
 
 ## 3. Hosting
-Upload the whole folder to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, cPanel). Then in Supabase **Authentication > URL Configuration**, set the Site URL to your domain.
+Upload the whole folder to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, cPanel). Then in Supabase **Authentication > URL Configuration**, set the Site URL to `https://ecomgrowthstation.com`.
 
 ## Contact details used on the site
-Email ecomgrowthstation00547@gmail.com · Phone/WhatsApp +92 345 7077263 · Pakistan
+Email ecomgrowthstation00547@gmail.com · Phone +92 345 7077263 · Pakistan

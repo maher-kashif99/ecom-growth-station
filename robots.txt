@@ -1,0 +1,12 @@
+# Ecom Growth Station - robots.txt
+# Canonical domain: https://ecomgrowthstation.com
+
+User-agent: *
+Allow: /
+
+# Keep the private admin dashboard and account area out of search indexes
+Disallow: /admin.html
+Disallow: /account.html
+
+# Sitemap location
+Sitemap: https://ecomgrowthstation.com/sitemap.xml

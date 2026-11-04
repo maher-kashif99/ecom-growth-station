@@ -1,0 +1,483 @@
+================================================================================
+ECOM GROWTH STATION — SEO AUDIT CHECKLIST (2026)
+================================================================================
+Site: Static HTML/CSS/JS (11 pages including 404 and account) + Supabase backend
+Audit date: 2026-11-02
+Target: e-commerce account management, order processing, product hunting, academy
+
+LEGEND
+  [APPLIED]    Implemented in code / files created.
+  [PARTIAL]    Partially implemented; needs host setup or manual action.
+  [NOT APPLIED] Not yet implemented; requires your action or is host-dependent.
+  [N/A]        Not applicable to this site architecture.
+
+================================================================================
+1. TECHNICAL SEO (29 items)
+================================================================================
+[PARTIAL]  HTTPS with valid SSL/TLS — Must be enabled on your host (Netlify/Vercel/
+           CF Pages provide free auto-HTTPS; Apache/Nginx need certbot). HSTS header
+           is already coded on all pages.
+[PARTIAL]  HTTP→HTTPS redirect — Included in .htaccess and nginx-security.conf
+           templates; not active until you deploy and point DNS.
+[APPLIED]  One preferred hostname enforced — Canonical tags use ecomgrowthstation.com
+           on all pages; hreflang="en" set.
+[APPLIED]  Canonical URLs use preferred hostname/protocol — All public pages have
+           <link rel="canonical">.
+[APPLIED]  XML sitemap exists — sitemap.xml created with all 8 public pages
+           (admin and account excluded), lastmod, changefreq, priority.
+[APPLIED]  robots.txt exists & configured — robots.txt created; allows crawling,
+           disallows /admin.html and /account.html, points to sitemap.
+[APPLIED]  Important pages not blocked from crawling — Only admin.html and
+           account.html are blocked.
+[APPLIED]  Important pages eligible for indexing — robots meta "index, follow" on all
+           public pages; admin and account are noindex/nofollow.
+[APPLIED]  No accidental noindex in production — Only admin.html and account.html are
+           intentionally noindex.
+[NOT APPLIED] Correct HTTP status codes — 404.html created, but your host must be
+           configured to serve it with a genuine 404 status (Netlify: _redirects or
+           dashboard; Vercel: vercel.json; Apache: ErrorDocument 404 /404.html).
+[PARTIAL]  Permanent 301/308 redirects — Templates included; no old URLs to redirect yet.
+[N/A]      Redirect chains/loops — None exist yet.
+[N/A]      Broken internal links — Nav links all point to existing pages; verify after
+           any URL changes.
+[PARTIAL]  Custom 404 returns genuine 404 — 404.html created; host config still needed.
+[N/A]      Internal search/filter/parameter URLs — No internal search or URL params used.
+[N/A]      Duplicate URL variants consolidated — Canonical tags handle this.
+[APPLIED]  Canonical tags point to valid preferred URLs — All pages point to their own
+           canonical www URL.
+[N/A]      JavaScript-rendered content accessible — Site is server-rendered HTML; only
+           canvas hero is JS (decorative, not content).
+[APPLIED]  Important content/links in rendered HTML — All nav, content, links in HTML.
+[APPLIED]  Internal links use crawlable anchor elements — <a href> used throughout.
+[N/A]      Pagination/infinite-scroll — Not used.
+[N/A]      Orphan pages identified & linked — All pages linked from nav/footer/sitemap.
+[N/A]      Faceted navigation — Not used.
+[N/A]      Server responses reliable/fast — Host-dependent; static files are fast.
+[APPLIED]  Mobile/desktop expose equivalent content — Responsive Bootstrap layout.
+[APPLIED]  Staging/dev sites not indexable — No staging site; admin is noindex.
+[N/A]      Redirects/URLs tested after migration — Not applicable yet.
+[N/A]      International/regional URL structure — Single language (en); hreflang set.
+[N/A]      Log files/crawl data reviewed — Host-dependent (Search Console after setup).
+
+================================================================================
+2. KEYWORD RESEARCH & SEARCH INTENT (15 items)
+================================================================================
+[APPLIED]  Target audience defined — E-commerce sellers on Amazon/eBay/Walmart/Etsy.
+[APPLIED]  Primary keyword per page — Each page has unique title focused on its topic
+           (account handling, order processing, product hunting, academy, hire, etc.).
+[PARTIAL]  Secondary keywords/synonyms researched — Page content includes marketplace
+           names and service terms, but no formal keyword research done yet.
+[PARTIAL]  Search intent determined — Pages match informational/commercial intent, but
+           not validated against actual search data.
+[N/A]      Competing pages analyzed — Manual action needed.
+[PARTIAL]  Long-tail keywords identified — FAQ sections cover question-based queries,
+           but not data-driven.
+[APPLIED]  Primary keyword mapped to one page — Each service has its own page/section.
+[N/A]      Keyword cannibalization checked — Not yet done manually.
+[N/A]      Search demand/seasonality checked — Manual action needed (Google Trends/GSC).
+[N/A]      Local modifiers researched — "Pakistan" listed as location; consider
+           "e-commerce virtual assistant Pakistan" etc.
+[N/A]      Branded/non-branded opportunities identified — Not yet done.
+[N/A]      Keywords prioritized — Not yet done.
+[N/A]      Baseline rankings recorded — Not possible until indexed via Search Console.
+[N/A]      Search Console queries reviewed — Not yet connected.
+[N/A]      Keyword targeting revisited — Ongoing task.
+
+================================================================================
+3. ON-PAGE SEO (28 items)
+================================================================================
+[APPLIED]  Unique descriptive HTML title — Every page has a unique, topic-focused title.
+[APPLIED]  Title reflects main topic — Yes, each title matches page content.
+[APPLIED]  Primary topic in title — Yes (e.g. "Services | E-Commerce Account Handling...").
+[APPLIED]  Title concise for SERPs — Titles are ~50-70 characters.
+[APPLIED]  Unique useful meta description — Every page has a unique description.
+[APPLIED]  Meta description summarizes & encourages clicks — Includes CTA-relevant info.
+[APPLIED]  One clear H1 — Each page has exactly one H1.
+[APPLIED]  Logical H2/H3 hierarchy — Services/academy/hire pages use H2 sections; H3
+           for sub-items where needed.
+[APPLIED]  Primary topic near beginning — Hero H1 and intro paragraph lead with topic.
+[APPLIED]  Content answers user need — Service pages explain what, who, how, pricing model.
+[PARTIAL]  Related terms/entities used naturally — Marketplace names and service terms
+           appear naturally; no formal entity research.
+[APPLIED]  Descriptive readable URLs — URLs match page topic (services.html, hire.html,
+           academy.html, etc.).
+[APPLIED]  Internal links to supporting pages — Nav + footer + in-content links connect pages.
+[APPLIED]  Anchor text describes destination — Link text matches target page topic.
+[APPLIED]  Meaningful alt text — All content images have descriptive alt; decorative
+           none present.
+[APPLIED]  Decorative images empty alt — None present (all images are content).
+[APPLIED]  Image captions/context — Gallery items have captions (cap/gal-note).
+[APPLIED]  Important info as crawlable text — All key info in HTML text, not images.
+[APPLIED]  Clear CTAs — Every page has CTA buttons (Hire Us, Contact, Enroll, etc.).
+[APPLIED]  Breadcrumb navigation — JSON-LD BreadcrumbList on all pages (visible HTML
+           breadcrumbs not added; structured data present).
+[APPLIED]  Canonical tag correct — All pages have self-referencing canonical.
+[APPLIED]  Social sharing metadata — Open Graph + Twitter Card on all pages.
+[APPLIED]  No duplicate title/main content — Each page is unique.
+[APPLIED]  Content proofread — Content reviewed during audit.
+[APPLIED]  Keyboard accessible — Native <a>, <button>, <form> elements; ARIA labels on
+           toggles.
+[APPLIED]  Contact/business details accurate — Email, phone, location present.
+[APPLIED]  Outdated info reviewed — team.html now has real names, titles and bios for
+           Kashif Ali, M. Arslan Ahmad and Muhammad Adnan.
+
+================================================================================
+4. CONTENT QUALITY & STRATEGY (20 items)
+================================================================================
+[APPLIED]  Content helps intended audience — Service explanations, academy, contact info.
+[APPLIED]  Original information/value — Original copy about the business.
+[APPLIED]  Claims accurate/verifiable — "5–7 years experience", no income guarantees
+           (explicit disclaimers present).
+[APPLIED]  Author/reviewer info — Team page lists the founder, team lead and academy lead
+           with named roles and experience.
+[N/A]      Expert review for YMYL topics — LLC/LTD disclaimer states not legal/tax advice.
+[APPLIED]  Differentiated from competitors — Specific percentage-based model, written
+           agreements emphasis.
+[APPLIED]  No thin/doorway content — All pages have substantive unique content.
+[N/A]      AI content fact-check — Content is human-written.
+[APPLIED]  No reproduced content — All original.
+[APPLIED]  Old content updated — N/A (new site).
+[N/A]      Broken references/outdated stats — None present.
+[APPLIED]  Consolidations/removals with redirects — N/A (no old URLs).
+[N/A]      Editorial standards documented — Not yet done.
+[APPLIED]  Each page has audience/purpose — Clear per-page intent.
+[N/A]      Content performance reviewed — Not yet; needs Search Console/Analytics.
+
+================================================================================
+5. INTERNAL LINKING & ARCHITECTURE
+================================================================================
+[APPLIED]  Navigation reflects main categories/services — Nav covers all sections.
+[APPLIED]  Important pages linked from relevant pages — Cross-linking via nav/footer/CTAs.
+[APPLIED]  Every important page has ≥1 internal link — All in nav + footer + sitemap.
+[APPLIED]  Consistent URL hierarchy — Flat .html structure, all lowercase.
+[APPLIED]  Breadcrumbs on deeper pages — JSON-LD breadcrumbs on all pages.
+[APPLIED]  Anchor text descriptive & natural — Yes.
+[APPLIED]  Internal links use canonical destination — Yes.
+[APPLIED]  Broken links/unnecessary redirects removed — All links point to existing pages.
+[APPLIED]  Important pages not buried — All reachable in ≤2 clicks from nav.
+[APPLIED]  Related items linked contextually — Service cards link to service sections.
+[APPLIED]  Footer links useful, not stuffed — Organized by category.
+[APPLIED]  Navigation works on mobile — Bootstrap nav toggle + theme toggle.
+[APPLIED]  JS doesn't hide nav from crawlers — Nav is plain HTML; toggle only affects
+           visual open/close.
+[APPLIED]  Important pages in sitemap — All 8 public pages included.
+[N/A]      Internal linking updated on publish/unpublish — Ongoing task.
+
+================================================================================
+6. MOBILE SEO & UX
+================================================================================
+[APPLIED]  Responsive design on all devices — Bootstrap grid + custom CSS.
+[APPLIED]  Viewport meta correct — width=device-width, initial-scale=1.
+[APPLIED]  Text readable without zooming — Standard font sizes.
+[APPLIED]  Buttons/links easy to tap — Bootstrap button sizing.
+[APPLIED]  Menus/forms work on touch — Nav toggle + standard form controls.
+[APPLIED]  No horizontal overflow — Responsive containers.
+[APPLIED]  Important content not missing on mobile — Same content, stacked layout.
+[APPLIED]  Images/video display on small screens — Responsive images with loading="lazy".
+[APPLIED]  No intrusive interstitials — None present.
+[APPLIED]  Popups dismissible — Gallery modal has close button.
+[N/A]      Cookie/consent interface — Not implemented yet (add if needed for GDPR/PECR).
+[APPLIED]  Mobile forms suitable input types — email, tel, select, textarea used.
+[N/A]      Sticky headers don't obscure headings — Not sticky.
+[PARTIAL]  Layout stable as resources load — CLS not yet measured; hero canvas may shift.
+[N/A]      Accessibility tested (keyboard/screen reader) — ARIA labels present; not
+           formally audited.
+
+================================================================================
+7. CORE WEB VITALS & PAGE SPEED (20 items)
+================================================================================
+[N/A]      Measure CWV via PageSpeed Insights/GSC — Do after deploy.
+[N/A]      Compress images — Photos not yet replaced with real optimized assets.
+[N/A]      Modern image formats (WebP/AVIF) — favicon.svg and og-image.svg are SVG;
+           photos are JPG placeholders (not yet optimized).
+[N/A]      Image width/height set — Not set on  tags (add to reduce CLS).
+[N/A]      Lazy-load below-fold images — loading="lazy" on content images.
+[APPLIED]  Don't lazy-load hero — Hero has no  (canvas only).
+[N/A]      Preload critical resources — preconnect on fonts only.
+[N/A]      Reduce unused JS/CSS — Bootstrap used in full; consider purge if needed.
+[N/A]      Minimize main-thread JS — Canvas animation runs on requestAnimationFrame;
+           respects prefers-reduced-motion.
+[N/A]      Code splitting/defer scripts — Not needed (small static site).
+[N/A]      Optimize font loading — Google Fonts display=swap implied via CSS.
+[N/A]      Browser caching for versioned assets — Host-dependent.
+[N/A]      Compression (Brotli/gzip) — Host-dependent.
+[N/A]      CDN — Host-dependent (Netlify/Vercel/CF Pages include CDN).
+[N/A]      Optimize server response — Static host; fast.
+[N/A]      Reduce unnecessary redirects — None.
+[N/A]      Limit third-party scripts — Only Google Fonts + Supabase + Bootstrap.
+[N/A]      Prevent layout shifts from ads/embeds — No ads; external font links stable.
+[N/A]      Page offers info beyond embed — Gallery page has text context.
+[N/A]      Measure real-user performance — After deploy via GSC/PageSpeed.
+[N/A]      Re-test templates on mobile/desktop — After deploy.
+
+================================================================================
+8. IMAGE & VIDEO SEO
+================================================================================
+[APPLIED]  Image filenames describe content — account-handling.jpg, order-processing.jpg,
+           product-hunting.jpg, llc-ltd-formation.jpg, academy.jpg, brand-reel.mp4.
+[APPLIED]  Alt text describes meaningful images — All images have descriptive alt.
+[APPLIED]  Decorative images empty alt — None present.
+[N/A]      Image file sizes optimized — Placeholder photos need real optimization.
+[N/A]      Responsive sizing — CSS handles sizing;  tags lack width/height.
+[N/A]      Dimensions/aspect ratios suit display — CSS-controlled.
+[N/A]      Image URLs stable/crawlable — Relative paths under media/.
+[APPLIED]  Important images not blocked — robots.txt allows all.
+[APPLIED]  Images near relevant text — Gallery items have captions.
+[N/A]      Image captions add context — Present (cap, gal-note).
+[APPLIED]  Hero images discoverable in HTML — No hero  (canvas decorative).
+[N/A]      Image sitemap — Not created (small image set; optional).
+[N/A]      Product photos represent actual products — Placeholders; replace with real.
+[N/A]      Copyright/licensing respected — Placeholders marked illustrative in README.
+[N/A]      Video titles/descriptions — Video has surrounding text; no  track.
+[N/A]      Videos accessible to crawlers —  element with  source.
+[N/A]      Video thumbnails stable — poster attribute set.
+[N/A]      Video captions/transcript — Not present (add if video has speech).
+[N/A]      Video schema accurate — No VideoObject schema (optional).
+[N/A]      Video embedded via supported method — Native  element.
+[N/A]      Video prominent on dedicated page — Gallery page features it.
+[N/A]      Video sitemap — Optional; not created.
+[N/A]      Video loading doesn't delay page — preload="metadata", playsinline.
+[APPLIED]  Page offers info beyond embed — Gallery has descriptive text.
+
+================================================================================
+9. STRUCTURED DATA & SCHEMA (12 items)
+================================================================================
+[APPLIED]  Schema types accurately describe content — Organization, LocalBusiness,
+           WebSite, BreadcrumbList, Service, FAQPage, Course, JobPosting, ImageGallery,
+           ContactPage.
+[APPLIED]  JSON-LD used — All structured data in application/ld+json.
+[APPLIED]  Markup validated — Programmatically validated; all blocks parse as valid JSON.
+[APPLIED]  Structured data matches visible content — Yes.
+[APPLIED]  Valid property names/data types — Yes.
+[APPLIED]  Stable entity identifiers/URLs — Canonical URLs used.
+[APPLIED]  Required properties present — name, url, description, etc. present.
+[APPLIED]  Recommended properties accurate — telephone, email, address included.
+[APPLIED]  No hidden/fabricated/misleading content — All claims match visible text.
+[APPLIED]  No duplicate/conflicting schema — Each type used once per relevant page.
+[N/A]      Test schema after template changes — Re-do if you edit templates.
+[N/A]      Monitor enhancement reports — After Search Console setup.
+
+================================================================================
+10. INDEXING & GOOGLE SEARCH CONSOLE
+================================================================================
+[N/A]      Property verified in GSC — You must do this after deploy.
+[N/A]      XML sitemap submitted — Submit sitemap.xml to GSC after deploy.
+[N/A]      Sitemap processing reviewed — After GSC setup.
+[N/A]      URL Inspection on critical pages — After GSC setup.
+[N/A]      Important URLs indexed or understood — After GSC setup.
+[N/A]      Canonical selection checked — After GSC setup.
+[N/A]      Unexpected noindex investigated — None present except admin (intentional).
+[N/A]      Robots.txt blocks reviewed — Only admin blocked (intentional).
+[N/A]      Server errors/soft 404s investigated — After GSC setup.
+[N/A]      Redirected/alternate canonical reviewed — After GSC setup.
+[N/A]      Search performance reports checked — After GSC setup.
+[N/A]      High-impression weak-CTR queries reviewed — After GSC setup.
+[N/A]      Pages losing impressions investigated — After GSC setup.
+[N/A]      Manual actions/security issues reviewed — After GSC setup.
+[N/A]      Core Web Vitals reports monitored — After GSC setup.
+[N/A]      Sitemap entries updated on canonical change — Ongoing.
+[N/A]      Site migrations monitored — N/A yet.
+[N/A]      Bing Webmaster Tools considered — Recommended as additional step.
+
+================================================================================
+11. OFF-PAGE SEO & BACKLINKS
+================================================================================
+[N/A]      Relevant industry websites identified — Manual outreach task.
+[N/A]      Earn links via original research/content — Manual task.
+[N/A]      Build relationships with organizations — Manual task.
+[N/A]      Existing backlinks reviewed — Not applicable (new site).
+[N/A]      Referring domains/link context reviewed — Not applicable yet.
+[N/A]      Sudden backlink spikes investigated — N/A.
+[N/A]      No buying links — Policy to follow.
+[N/A]      No automated link schemes — Policy to follow.
+[N/A]      No PBNs — Policy to follow.
+[N/A]      No excessive reciprocal linking — Policy to follow.
+[N/A]      Sponsored/ugc/nofollow attributes — Applied on external links (rel="noopener").
+[N/A]      Reclaim broken links — N/A (no old URLs).
+[N/A]      Correct broken backlinks — N/A.
+[N/A]      Promote content without spamming — Ongoing.
+[N/A]      Monitor brand mentions — Ongoing.
+[N/A]      Competitor backlink research — Manual task.
+[N/A]      Disavow only when appropriate — Policy to follow.
+
+================================================================================
+12. LOCAL SEO (20 items)
+================================================================================
+[N/A]      Google Business Profile created/verified — You must do this (eligible as
+           service-area business in Pakistan).
+[N/A]      Real business name used — "Ecom Growth Station" used consistently.
+[N/A]      Accurate primary category — Not set (needs GBP).
+[N/A]      Secondary categories — Not set.
+[N/A]      Address/service area accurate — "Pakistan" listed; consider city.
+[N/A]      Local phone number — +92 345 7077263 listed.
+[N/A]      Consistent details across directories — Not yet done (citations).
+[N/A]      Business hours updated — "Mo-Fr 09:00-18:00" in LocalBusiness schema.
+[N/A]      High-quality business photos — Placeholders only; replace with real.
+[N/A]      Services/products described — Yes, throughout site.
+[N/A]      Authentic reviews collected — None yet; request from clients.
+[N/A]      Respond to reviews — Ongoing.
+[N/A]      Location pages for genuine locations — Not applicable (single location).
+[N/A]      Local contact info on pages — Footer has email/phone.
+[APPLIED]  LocalBusiness structured data — Added to index.html.
+[APPLIED]  Consistent canonical URL & business identity — Yes.
+[N/A]      GBP performance monitored — After GBP setup.
+[N/A]      Calls/directions/leads tracked — Not yet; add call tracking if desired.
+[N/A]      Remove duplicate listings — None exist yet.
+[N/A]      Service-area business rules followed — "Pakistan" stated; don't fake cities.
+
+================================================================================
+13. INTERNATIONAL/MULTILINGUAL SEO
+================================================================================
+[N/A]      Target language/country decided — English only, Pakistan-based.
+[APPLIED]  Consistent URL strategy — Flat .html, single language.
+[N/A]      Each language version own URL — N/A (single language).
+[APPLIED]  hreflang annotations — hreflang="en" on all pages.
+[N/A]      hreflang reciprocal/valid — Single language; self-reference sufficient.
+[N/A]      Self-referencing canonical on translations — N/A.
+[N/A]      Avoid canonicalizing all translations to one — N/A.
+[N/A]      Natural translation of titles/meta — N/A (English source).
+[N/A]      No machine-translated pages — N/A.
+[N/A]      Visible language switching — Not needed (single language).
+[N/A]      No auto-redirect by inferred location — None implemented (good).
+[N/A]      Localized prices/currency/units/contact — PKR not displayed; phone is PK.
+[N/A]      Correct language version discoverable — N/A (single language).
+[N/A]      Validate after migration — N/A.
+
+================================================================================
+14. E-COMMERCE SEO
+================================================================================
+[N/A]      No online store/checkout — Service-based business, not product retail.
+           (If you later sell packages, add Product schema, merchant center, etc.)
+
+================================================================================
+15. SOCIAL SHARING & BRAND PRESENCE
+================================================================================
+[APPLIED]  Open Graph metadata — All pages.
+[APPLIED]  Social preview images — og-image.svg (1200×630); replace with real JPG/PNG.
+[APPLIED]  Titles/descriptions accurate when shared — Yes.
+[APPLIED]  Canonical URLs point to original — Yes.
+[N/A]      Official social profiles link to site — No social profiles exist yet;
+           @ecomgrowthstation referenced in meta (create profiles to match).
+[N/A]      Business identity consistent across profiles — Create profiles first.
+[N/A]      Social links tested for broken destinations — Create profiles first.
+[N/A]      Shareable content has audience/purpose — Service/academy pages are shareable.
+[N/A]      Referral traffic measured — Not yet (no analytics).
+[N/A]      Brand impersonation monitored — Ongoing.
+
+================================================================================
+16. ANALYTICS, TRACKING & CONVERSION
+================================================================================
+[N/A]      GSC connected — Do after deploy.
+[N/A]      GA4 or equivalent configured — Not implemented; add GA4 or Plausible/Umami.
+[N/A]      Consent for analytics/ads — Not implemented; add cookie banner if needed.
+[N/A]      Key conversions defined — Contact form, hire form and academy form submissions are key actions
+           (not yet tracked as events).
+[N/A]      Conversion events tested/recorded — Not implemented.
+[N/A]      Internal traffic filtered — Not implemented.
+[N/A]      Referral exclusions/cross-domain — N/A (single domain).
+[N/A]      UTM naming conventions — Not implemented.
+[N/A]      Organic landing pages analyzed — After GSC/GA4 setup.
+[N/A]      Organic traffic compared to conversions — After setup.
+[N/A]      Sudden traffic drops investigated — After setup.
+[N/A]      Tracking doesn't expose PII — No PII in URLs (forms POST to Supabase).
+[N/A]      Tags don't cause performance issues — Minimal third-party scripts.
+[N/A]      Reports distinguish metrics — After setup.
+[N/A]      Tracking tested after redesign — Ongoing.
+
+================================================================================
+17. GOOGLE SPAM POLICIES & MISTAKES TO AVOID
+================================================================================
+[APPLIED]  No keyword stuffing — Content written naturally.
+[APPLIED]  No hidden text/links — None.
+[APPLIED]  No cloaking — None.
+[APPLIED]  No doorway pages — Each page has unique purpose.
+[APPLIED]  No scaled manipulative content — Original content only.
+[APPLIED]  No copied/scraped content — All original.
+[APPLIED]  No link schemes — None.
+[APPLIED]  No misleading structured data — Validated and truthful.
+[APPLIED]  No fake reviews/locations — No fake reviews; location is real (Pakistan).
+[APPLIED]  No sneaky redirects — None.
+[APPLIED]  No unauthorized third-party content — None.
+[APPLIED]  No compromised pages — None.
+[APPLIED]  No auto-generated low-value pages — None.
+[APPLIED]  No deceptive affiliate pages — None.
+[APPLIED]  No misleading ranking guarantees — Explicit disclaimers ("We do not guarantee
+           sales or income").
+[APPLIED]  No mass near-identical city pages — None.
+[APPLIED]  No fake engagement — None.
+
+================================================================================
+18. WEBSITE MIGRATION & REDESIGN
+================================================================================
+[N/A]      Crawl/export existing URLs — N/A (new site).
+[N/A]      Record baseline metrics — Do after GSC setup.
+[N/A]      URL mapping — N/A.
+[N/A]      Permanent redirects — N/A yet.
+[N/A]      Avoid homepage redirect for deleted URLs — Policy noted.
+[N/A]      Update canonicals/internal links — Done for current structure.
+[N/A]      New sitemap — sitemap.xml created.
+[N/A]      Remove staging restrictions — N/A.
+[N/A]      Prevent staging indexing — N/A.
+[N/A]      Update hreflang/structured data — Done.
+[N/A]      Check robots.txt/meta robots — Done.
+[N/A]      Verify redirects/forms/nav/mobile — Forms and nav verified; 404 added.
+[N/A]      Submit updated sitemap — After GSC setup.
+[N/A]      Change-of-address — N/A (no domain move).
+[N/A]      Monitor crawl errors/indexing/traffic — After GSC setup.
+[N/A]      Retain old redirects — Ongoing.
+[N/A]      Investigate drops — Ongoing.
+
+================================================================================
+19. SEO TOOLS
+================================================================================
+[N/A]      Google Search Console — Set up after deploy (primary tool).
+[N/A]      Google Analytics — Optional; GA4 or privacy-friendly alternative.
+[N/A]      PageSpeed Insights — Test after deploy.
+[N/A]      Screaming Frog — Optional crawl audit after deploy.
+[N/A]      Ahrefs/Semrush — Optional paid tools for keyword/backlink research.
+
+================================================================================
+20. FINAL SEO AUDIT TRACKER
+================================================================================
+Technical SEO              : In progress (host setup remaining: HTTPS, 404 status, GSC)
+Keyword research           : Not started (manual research needed)
+On-page SEO                : Reviewed (titles, descriptions, H1, headings, URLs, CTAs)
+Content quality            : Reviewed (original, accurate, disclaimers present)
+Internal linking           : Reviewed (nav/footer/sitemap all connected)
+Mobile & UX                : Reviewed (responsive, viewport, touch-friendly)
+Performance                : Not started (measure after deploy)
+Image & video SEO          : Partially applied (alt text + filenames done; optimization pending)
+Structured data            : Reviewed (validated JSON-LD on all pages)
+Indexing & Search Console  : Not started (verify property + submit sitemap after deploy)
+Off-page SEO               : Not started (manual outreach/link building)
+Local SEO                  : Partially applied (schema + contact info; GBP pending)
+International SEO          : Not applicable (single language)
+E-commerce SEO             : Not applicable (service business)
+Analytics & conversions    : Not started (GA4/GSC setup needed)
+Spam policy compliance     : Reviewed (no manipulative tactics present)
+Migration readiness        : Not applicable
+
+================================================================================
+IMMEDIATE ACTIONS BEFORE LAUNCH
+================================================================================
+1. Deploy to a static host with HTTPS (Netlify / Vercel / Cloudflare Pages).
+2. Configure your host to serve 404.html with a genuine 404 HTTP status.
+3. Verify site in Google Search Console and submit sitemap.xml.
+4. Create and verify a Google Business Profile (local SEO).
+5. Replace placeholder media/photos with real optimized images (WebP, set width/height).
+6. Review the published team bios on team.html and add real photos when available.
+7. Add Google Analytics or a privacy-friendly alternative if you want conversion tracking.
+8. Publish a privacy policy if you collect/store personal data (GDPR/local law).
+9. Run PageSpeed Insights + securityheaders.com + schema validation after deploy.
+10. Commit all new files to Git: 404.html, sitemap.xml, robots.txt, favicon.svg,
+    og-image.svg, site.webmanifest, _headers / vercel.json / .htaccess / nginx-security.conf,
+    SECURITY_CHECKLIST_2026.txt, SEO_AUDIT_2026.txt.
+
+NOTE: SEO ranking (#1 placement) cannot be guaranteed by code alone. The technical
+SEO above makes your site fully crawlable, indexable, and eligible for rich results.
+Sustained rankings depend on content quality, backlinks, domain authority, user
+engagement, and ongoing optimization.
+
+================================================================================
+END OF SEO AUDIT
+================================================================================

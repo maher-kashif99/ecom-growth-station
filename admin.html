@@ -4,13 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="language" content="English">
+  <meta name="theme-color" content="#0b1220">
   <title>Admin | Ecom Growth Station</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="vendor/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link href="css/admin.css" rel="stylesheet">
+
+  <!-- Security headers (defense in depth; also configure on your host) -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Ecom Growth Station",
+    "url": "https://ecomgrowthstation.com",
+    "logo": "https://ecomgrowthstation.com/favicon.svg",
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+923457077263",
+      "email": "ecomgrowthstation00547@gmail.com",
+      "contactType": "customer service",
+      "availableLanguage": ["English"]
+    }],
+    "address": { "@type": "PostalAddress", "addressCountry": "PK" }
+  }
+  </script>
 </head>
 <body class="admin-body">
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -79,7 +109,7 @@
     </div>
     <div class="modal-footer border-0 justify-content-between">
       <button class="btn-mini danger" id="dDelete" type="button">Delete</button>
-      <div><a class="btn-mini" id="dMail" href="#">Email</a> <a class="btn-mini" id="dWa" href="#" target="_blank" rel="noopener">WhatsApp</a> <button class="btn btn-glow" id="dSave" type="button">Save</button></div>
+      <div><a class="btn-mini" id="dMail" href="#">Email</a> <button class="btn btn-glow" id="dSave" type="button">Save</button></div>
     </div>
   </div></div>
 </div>

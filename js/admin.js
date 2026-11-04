@@ -14,7 +14,7 @@
 
   var TYPES = { hire: 'Hire us', contact: 'Contact', academy: 'Academy', join: 'Join the team' };
   var STATUSES = ['new', 'contacted', 'closed'];
-  var LABELS = { name: 'Name', email: 'Email', whatsapp: 'WhatsApp', business: 'Business', service: 'Service', track: 'Track', platform: 'Marketplace', stage: 'Stage', store: 'Store link', level: 'Experience level', experience: 'Experience', city: 'City / country', profile: 'CV / profile', message: 'Message' };
+  var LABELS = { name: 'Name', email: 'Email', business: 'Business', service: 'Service', track: 'Track', platform: 'Marketplace', stage: 'Stage', store: 'Store link', level: 'Experience level', experience: 'Experience', city: 'City / country', profile: 'CV / profile', message: 'Message' };
 
   function fmt(d) { return new Date(d).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -71,7 +71,7 @@
       if (t && r.form_type !== t) return false;
       if (s && r.status !== s) return false;
       if (q) {
-        var hay = [r.name, r.email, r.whatsapp, r.service, r.message].join(' ').toLowerCase();
+        var hay = [r.name, r.email, r.service, r.message].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -92,7 +92,7 @@
       tr.appendChild(el('td', '', fmt(r.created_at)));
       tr.appendChild(el('td', '', TYPES[r.form_type] || r.form_type));
       tr.appendChild(el('td', '', r.name));
-      var c = el('td', '', r.email); c.appendChild(el('span', 'sub', r.whatsapp || '')); tr.appendChild(c);
+      tr.appendChild(el('td', '', r.email));
       tr.appendChild(el('td', '', r.service || '-'));
       var st = el('td'); var sv = STATUSES.indexOf(r.status) > -1 ? r.status : 'new';
       st.appendChild(el('span', 'pill ' + sv, sv)); tr.appendChild(st);
@@ -120,10 +120,6 @@
     $('dStatus').value = STATUSES.indexOf(current.status) > -1 ? current.status : 'new';
     $('dNotes').value = current.notes || '';
     $('dMail').href = 'mailto:' + current.email + '?subject=' + encodeURIComponent('Re: your enquiry to Ecom Growth Station');
-    var digits = String(current.whatsapp || '').replace(/\D/g, '');
-    if (digits.charAt(0) === '0') digits = '92' + digits.slice(1);
-    $('dWa').hidden = !digits;
-    $('dWa').href = digits ? 'https://wa.me/' + digits : '#';
     modal.show();
   }
 
@@ -155,7 +151,7 @@
     return '"' + v.replace(/"/g, '""') + '"';
   }
   $('csvBtn').addEventListener('click', function () {
-    var cols = ['created_at', 'form_type', 'name', 'email', 'whatsapp', 'service', 'message', 'status', 'notes'];
+    var cols = ['created_at', 'form_type', 'name', 'email', 'service', 'message', 'status', 'notes'];
     var lines = [cols.join(',')].concat(filtered().map(function (r) { return cols.map(function (c) { return cell(r[c]); }).join(','); }));
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));

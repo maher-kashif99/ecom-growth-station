@@ -1,0 +1,99 @@
+/* Ecom Growth Station - account and sign-up page */
+.account-shell{max-width:1120px;margin:0 auto}
+.auth-card{height:100%;padding:2.5rem;display:flex;flex-direction:column}
+.auth-card .eyebrow{margin-bottom:.55rem}
+.auth-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.15;letter-spacing:.03em;color:#a9c4cc;margin:0 0 .65rem}
+.auth-sub{color:var(--ink-soft);font-size:.92rem;line-height:1.65;margin:0 0 1.5rem;max-width:52ch}
+.auth-card .lbl{display:block;font-size:.64rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .15rem}
+.auth-card .form-control{margin-bottom:1rem}
+.auth-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:.3rem}
+.auth-actions .btn-glow{width:auto}
+.auth-card .form-status{display:block;margin:.9rem 0 0;min-height:1.1rem;line-height:1.5}
+.auth-note{font-size:.78rem;line-height:1.6;color:var(--ink-soft);margin:1.1rem 0 0}
+.account-wide-note{text-align:center;max-width:760px;margin:1.8rem auto 0}
+.link-btn{background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink-soft);font:inherit;font-size:.78rem;letter-spacing:.04em;padding:0 0 .15rem;transition:color .3s,border-color .3s}
+.link-btn:hover{color:var(--ember);border-color:var(--ember)}
+.form-status[data-state="error"]{color:#ff8f92}
+.form-status[data-state="success"]{color:#7bdba1}
+.note[data-state="error"]{color:#ff8f92}
+.recovery-card{max-width:560px;margin:0 auto}
+
+.account-head{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.5rem;padding-bottom:1.8rem;margin-bottom:2rem;border-bottom:1px solid var(--line)}
+.account-avatar{flex:0 0 auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(28,120,214,.12);color:#fff;font-family:var(--serif);font-size:1.65rem;letter-spacing:.08em}
+.account-head .eyebrow{margin-bottom:.2rem}
+.account-head .auth-title{margin-bottom:.15rem}
+.account-email{color:var(--ink-soft);font-size:.88rem;margin:0}
+.account-head .btn-mini{margin-left:auto}
+
+.stat-tile{padding:1.3rem 1rem;border:1px solid var(--line);text-align:center}
+.stat-tile strong{display:block;font-family:var(--serif);font-size:2.5rem;font-weight:500;line-height:1;color:#fff}
+.stat-tile span{display:block;margin-top:.35rem;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+
+.account-panel{border:1px solid var(--line);padding:1.8rem;background:rgba(255,255,255,.01);height:100%}
+.account-panel h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:#b9ced5;margin:0 0 .5rem}
+.account-panel .auth-sub{margin-bottom:1.15rem}
+.account-panel .note{margin:.4rem 0 1rem;font-size:.82rem}
+.account-panel .form-control{margin-bottom:1rem}
+.account-panel .form-status{display:block;margin:.9rem 0 0;min-height:1.1rem}
+.account-panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.4rem}
+.account-panel-head h3{margin:0}
+.account-links{list-style:none;padding:0;margin:1rem 0 0}
+.account-links li{padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.account-links li:last-child{border-bottom:0}
+.account-links a{color:var(--text);transition:color .3s}
+.account-links a:hover{color:var(--ember)}
+
+.btn-mini{display:inline-block;background:transparent;border:1px solid var(--line);color:var(--ink);padding:.45rem 1rem;font-family:inherit;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s}
+.btn-mini:hover{border-color:var(--ember);color:#fff}
+.btn-mini:disabled{opacity:.5;cursor:not-allowed}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+.account-table{width:100%;border-collapse:collapse;min-width:680px}
+.account-table th{padding:.85rem 1rem;border-bottom:1px solid var(--line);text-align:left;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:var(--ember)}
+.account-table td{padding:.85rem 1rem;border-bottom:1px solid var(--line);font-size:.86rem;vertical-align:top}
+.account-table tbody tr:last-child td{border-bottom:0}
+.account-table tbody tr:hover{background:rgba(28,120,214,.07)}
+.account-table .ac-msg{max-width:360px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-block;padding:.15rem .7rem;border:1px solid var(--line);border-radius:20px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.pill.new{border-color:var(--ember);color:var(--ember)}
+.pill.contacted{border-color:var(--blue);color:#6fb2ff}
+.pill.closed{color:var(--ink-soft)}
+.account-empty{text-align:center;padding:2.4rem 1rem;color:var(--ink-soft)}
+.account-empty p{margin-bottom:1.4rem}
+.center-row{justify-content:center}
+
+[data-theme="light"] .auth-title{color:var(--ink)}
+[data-theme="light"] .auth-card,
+[data-theme="light"] .account-panel{border:0;border-radius:26px;background:var(--bg);box-shadow:var(--raised)}
+[data-theme="light"] .auth-card{box-shadow:var(--inset)}
+[data-theme="light"] .auth-card .lbl,
+[data-theme="light"] .auth-sub,
+[data-theme="light"] .auth-note,
+[data-theme="light"] .account-email,
+[data-theme="light"] .stat-tile span{color:var(--ink-soft)}
+[data-theme="light"] .account-head{border-bottom:1px solid rgba(125,136,159,.25)}
+[data-theme="light"] .account-avatar{background:var(--bg);border:0;color:var(--blue);box-shadow:var(--raised-sm)}
+[data-theme="light"] .stat-tile{border:0;border-radius:20px;background:var(--bg);box-shadow:var(--raised-sm)}
+[data-theme="light"] .stat-tile strong,
+[data-theme="light"] .account-panel h3{color:var(--ink)}
+[data-theme="light"] .btn-mini{border:0;border-radius:30px;background:var(--bg);box-shadow:var(--raised-sm);color:var(--ink-soft)}
+[data-theme="light"] .btn-mini:hover{color:var(--blue);box-shadow:var(--inset-sm)}
+[data-theme="light"] .table-wrap{border:0;border-radius:20px;box-shadow:var(--inset-sm)}
+[data-theme="light"] .account-table th{color:var(--blue)}
+[data-theme="light"] .account-table td{border-bottom:1px solid rgba(125,136,159,.22)}
+[data-theme="light"] .account-table tbody tr:hover{background:rgba(79,107,237,.06)}
+[data-theme="light"] .account-table .ac-msg{color:var(--text)}
+[data-theme="light"] .account-links a{color:var(--ink)}
+[data-theme="light"] .link-btn{color:var(--ink-soft);border-color:rgba(125,136,159,.4)}
+[data-theme="light"] .form-status[data-state="error"]{color:#c9363e}
+[data-theme="light"] .form-status[data-state="success"]{color:#1c7c4a}
+[data-theme="light"] .note[data-state="error"]{color:#c9363e}
+
+@media (max-width:767px){
+  .auth-card{padding:1.6rem}
+  .account-panel{padding:1.35rem}
+  .account-head{align-items:flex-start}
+  .account-head .btn-mini{margin-left:0}
+  .account-avatar{width:62px;height:62px;font-size:1.3rem}
+  .auth-actions{flex-direction:column;align-items:flex-start}
+}

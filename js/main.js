@@ -3,7 +3,10 @@
   'use strict';
   var CFG = window.EGS_CONFIG || {};
   var CONTACT_EMAIL = CFG.CONTACT_EMAIL || 'ecomgrowthstation00547@gmail.com';
+  // Remember a password-recovery link before Supabase consumes the URL hash.
+  window.EGS_RECOVERY = window.EGS_RECOVERY || /(^|[#&?])type=recovery(&|$)/.test(window.location.hash) || /(^|[?&])type=recovery(&|$)/.test(window.location.search);
   var sb = (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+  if (sb) window.EGS_SB = sb; // shared by account.js so only one auth client runs per page
 
   document.querySelectorAll('.js-year').forEach(function (n) { n.textContent = new Date().getFullYear(); });
 
@@ -294,6 +297,27 @@
     });
   }
 
+  /* ---------- Signed-in visitor: prefill contact details ---------- */
+  function applySession(session) {
+    var user = session && session.user;
+    if (!user) return;
+    var meta = user.user_metadata || {};
+    var name = meta.full_name || '';
+    var email = user.email || '';
+    document.querySelectorAll('form[data-subject]').forEach(function (form) {
+      var nameInput = form.querySelector('[name="name"]');
+      var emailInput = form.querySelector('[name="email"]');
+      if (nameInput && !nameInput.value && name) nameInput.value = name;
+      if (emailInput && !emailInput.value && email) emailInput.value = email;
+    });
+  }
+  if (sb) {
+    sb.auth.getSession().then(function (res) { applySession(res.data && res.data.session); }, function () {});
+    sb.auth.onAuthStateChange(function (event, session) {
+      if (event !== 'PASSWORD_RECOVERY') applySession(session);
+    });
+  }
+
   /* ---------- Forms: validate, save to Supabase (fallback: open mail app) ---------- */
   document.querySelectorAll('form[data-subject]').forEach(function (form) {
     var status = form.querySelector('.form-status');
@@ -320,7 +344,6 @@
           form_type: form.dataset.type,
           name: (details.name || '').slice(0, 200),
           email: (details.email || '').slice(0, 320),
-          whatsapp: (details.whatsapp || '').slice(0, 60) || null,
           service: pick.slice(0, 200) || null,
           message: (details.message || '').slice(0, 5000) || null,
           details: details
@@ -328,7 +351,7 @@
         sb.from('submissions').insert(row).then(function (res) {
           button.disabled = false;
           if (res.error) {
-            status.textContent = 'Sorry, we could not send that. Please email ' + CONTACT_EMAIL + ' or message us on WhatsApp.';
+            status.textContent = 'Sorry, we could not send that. Please email ' + CONTACT_EMAIL + '.';
           } else {
             status.textContent = 'Thank you! Your message has been received and we will contact you soon.';
             form.reset();
