@@ -40,6 +40,20 @@
       enter(res.data.user);
     });
   });
+  $('forgotBtn').addEventListener('click', function () {
+    var email = $('lEmail').value.trim(), st = $('loginStatus');
+    if (!email) { st.textContent = 'Enter your admin email first, then choose Forgot password?'; $('lEmail').focus(); return; }
+    $('forgotBtn').disabled = true;
+    st.textContent = 'Sending a password reset link...';
+    sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/account.html' }).then(function (res) {
+      $('forgotBtn').disabled = false;
+      if (res.error) { st.textContent = 'Could not send the reset link. ' + res.error.message; return; }
+      st.textContent = 'If that email belongs to an admin account, a reset link is on its way. Open it to set a new password, then sign in here.';
+    }, function () {
+      $('forgotBtn').disabled = false;
+      st.textContent = 'Network problem. Please try again.';
+    });
+  });
   $('logoutBtn').addEventListener('click', function () { sb.auth.signOut(); });
   sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') { all = []; show('login'); } });
 

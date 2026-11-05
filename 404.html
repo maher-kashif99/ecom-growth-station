@@ -6,11 +6,30 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="language" content="English">
   <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark light">
+  <script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('egs-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') {
+      var match = document.cookie.match(/(?:^|; )egs-theme=(light|dark)/);
+      if (match) theme = match[1];
+    }
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#e4e8ef');
+    }
+  })();
+  </script>
   <title>Page Not Found | Ecom Growth Station</title>
-  <meta name="description" content="The page you are looking for does not exist. Return to Ecom Growth Station's homepage to explore e-commerce account handling, order processing, product hunting, and the academy.">
+  <meta name="description" content="The page you requested was not found. Return to Ecom Growth Station to explore account handling, order processing, product hunting and academy training.">
   <link rel="canonical" href="https://ecomgrowthstation.store/404.html">
-  <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -23,13 +42,13 @@
   <meta property="og:title" content="Page Not Found | Ecom Growth Station">
   <meta property="og:description" content="The page you are looking for does not exist. Return to the homepage.">
   <meta property="og:url" content="https://ecomgrowthstation.store/404.html">
-  <meta property="og:image" content="https://ecomgrowthstation.store/og-image.svg">
+  <meta property="og:image" content="https://ecomgrowthstation.store/og-image.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Not Found | Ecom Growth Station">
   <meta name="twitter:description" content="The page you are looking for does not exist. Return to the homepage.">
-  <meta name="twitter:image" content="https://ecomgrowthstation.store/og-image.svg">
+  <meta name="twitter:image" content="https://ecomgrowthstation.store/og-image.png">
 
   <!-- Security headers -->
   <meta http-equiv="X-Frame-Options" content="DENY">
@@ -43,8 +62,8 @@
 <div class="bar bar-bottom"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
 <header class="site-nav" id="siteNav">
-  <a href="index.html" class="nav-logo">EGS<small>Ecom Growth Station</small></a>
-  <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="academy.html">Academy</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="join.html">Join Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="account.html">Account</a></li><li><a href="hire.html" class="nav-cta">Hire Us</a></li></ul>
+  <a href="/" class="nav-logo" aria-label="Ecom Growth Station home"><img src="/media/photos/logo-mark.png" alt="" width="42" height="42" class="nav-logo-img"><span class="nav-logo-stack">EGS<small>Ecom Growth Station</small></span></a>
+  <ul class="nav-links" id="navLinks"><li><a href="/">Home</a></li><li><a href="services.html">Services</a></li><li><a href="academy.html">Academy</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="join.html">Join Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="account.html">Account</a></li><li><a href="hire.html" class="nav-cta">Hire Us</a></li></ul>
   <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to day view"><span class="theme-icon">&#9788;</span><span class="theme-label">Day view</span></button>
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu"><span></span><span></span></button>
 </header>
@@ -55,7 +74,7 @@
     <p class="lead-text" style="font-size:1.35rem;margin-bottom:1.5rem;">Page not found.</p>
     <p>We could not find the page you requested. It may have been moved or the address may have changed.</p>
     <div class="cta-row" style="justify-content:center;margin-top:2rem;">
-      <a href="index.html" class="btn-solid">Return to Homepage</a>
+      <a href="/" class="btn-solid">Return to Homepage</a>
       <a href="contact.html" class="btn-ghost">Contact Us</a>
     </div>
   </div>
@@ -69,7 +88,7 @@
         <p>An experienced e-commerce team (5–7 years) that manages marketplace accounts, processes orders, hunts products, assists with LLC &amp; LTD formation and teaches digital commerce skills.</p>
       </div>
       <div class="col-6 col-lg-2"><h5>Company</h5><ul>
-        <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="academy.html">Academy</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="join.html">Join Us</a></li></ul></div>
+        <li><a href="/">Home</a></li><li><a href="services.html">Services</a></li><li><a href="academy.html">Academy</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="join.html">Join Us</a></li></ul></div>
       <div class="col-6 col-lg-3"><h5>Work With Us</h5><ul>
         <li><a href="hire.html">Hire Us</a></li><li><a href="hire.html#task">Give Us Your Work</a></li><li><a href="academy.html#enroll">Enroll in the Academy</a></li><li><a href="contact.html">Contact</a></li><li><a href="account.html">My Account</a></li></ul></div>
       <div class="col-lg-3"><h5>Contact</h5><ul>
@@ -82,5 +101,36 @@
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
+  <script>
+  /* Theme fallback: keeps the day/night switch working if main.js is blocked
+     or delayed by a mobile browser's data-saving mode. */
+  (function () {
+    if (window.EGS_THEME_READY) return;
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    function apply(theme, save) {
+      var light = theme === 'light';
+      root.setAttribute('data-theme', light ? 'light' : 'dark');
+      btn.setAttribute('aria-pressed', String(light));
+      btn.setAttribute('aria-label', light ? 'Switch to night view' : 'Switch to day view');
+      var icon = btn.querySelector('.theme-icon');
+      var label = btn.querySelector('.theme-label');
+      if (icon) icon.textContent = light ? '☾' : '☼';
+      if (label) label.textContent = light ? 'Night view' : 'Day view';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', light ? '#e4e8ef' : '#0b1220');
+      if (!save) return;
+      try { localStorage.setItem('egs-theme', theme); } catch (e) {}
+      try {
+        document.cookie = 'egs-theme=' + theme + ';path=/;max-age=31536000;SameSite=Lax' + (window.location.protocol === 'https:' ? ';Secure' : '');
+      } catch (e) {}
+    }
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+    btn.addEventListener('click', function () {
+      apply(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+    });
+  })();
+  </script>
 </body>
 </html>

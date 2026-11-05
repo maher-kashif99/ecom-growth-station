@@ -11,8 +11,17 @@
   document.querySelectorAll('.js-year').forEach(function (n) { n.textContent = new Date().getFullYear(); });
 
   /* ---------- Day/night theme (remembered across pages) ---------- */
+  window.EGS_THEME_READY = true;
   var themeToggle = document.getElementById('themeToggle');
   var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function saveTheme(theme) {
+    try { localStorage.setItem('egs-theme', theme); } catch (e) {}
+    // Cookies keep the choice when a browser blocks or clears localStorage.
+    try {
+      document.cookie = 'egs-theme=' + theme + ';path=/;max-age=31536000;SameSite=Lax' + (window.location.protocol === 'https:' ? ';Secure' : '');
+    } catch (e) {}
+  }
   function setTheme(theme, save) {
     var isLight = theme === 'light';
     root.setAttribute('data-theme', isLight ? 'light' : 'dark');
@@ -20,7 +29,8 @@
     themeToggle.setAttribute('aria-label', isLight ? 'Switch to night view' : 'Switch to day view');
     themeToggle.querySelector('.theme-icon').textContent = isLight ? '☾' : '☼';
     themeToggle.querySelector('.theme-label').textContent = isLight ? 'Night view' : 'Day view';
-    if (save) { try { localStorage.setItem('egs-theme', isLight ? 'light' : 'dark'); } catch (e) {} }
+    if (themeMeta) themeMeta.setAttribute('content', isLight ? '#e4e8ef' : '#0b1220');
+    if (save) saveTheme(isLight ? 'light' : 'dark');
   }
   setTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
   themeToggle.addEventListener('click', function () {
@@ -45,7 +55,7 @@
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = W * (window.innerWidth < 768 ? 0.5 : parseFloat(canvas.dataset.x || 0.5)); cy = H * parseFloat(canvas.dataset.y || 0.48);
+    cx = W * parseFloat(canvas.dataset.x || 0.5); cy = H * parseFloat(canvas.dataset.y || 0.48);
     R = Math.min(W, H) * 0.3;
   }
 

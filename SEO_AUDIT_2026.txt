@@ -43,8 +43,8 @@ LEGEND
 [PARTIAL]  Custom 404 returns genuine 404 — 404.html created; host config still needed.
 [N/A]      Internal search/filter/parameter URLs — No internal search or URL params used.
 [N/A]      Duplicate URL variants consolidated — Canonical tags handle this.
-[APPLIED]  Canonical tags point to valid preferred URLs — All pages point to their own
-           canonical www URL.
+[APPLIED]  Canonical tags point to valid preferred URLs - All pages point to their own
+           canonical https://ecomgrowthstation.store URL.
 [N/A]      JavaScript-rendered content accessible — Site is server-rendered HTML; only
            canvas hero is JS (decorative, not content).
 [APPLIED]  Important content/links in rendered HTML — All nav, content, links in HTML.
@@ -188,8 +188,8 @@ LEGEND
 ================================================================================
 [N/A]      Measure CWV via PageSpeed Insights/GSC — Do after deploy.
 [N/A]      Compress images — Photos not yet replaced with real optimized assets.
-[N/A]      Modern image formats (WebP/AVIF) — favicon.svg and og-image.svg are SVG;
-           photos are JPG placeholders (not yet optimized).
+[N/A]      Modern image formats (WebP/AVIF) — logo icons and og-image.png use the
+           supplied logo; content photos are JPG placeholders (not yet optimized).
 [N/A]      Image width/height set — Not set on  tags (add to reduce CLS).
 [N/A]      Lazy-load below-fold images — loading="lazy" on content images.
 [APPLIED]  Don't lazy-load hero — Hero has no  (canvas only).
@@ -469,8 +469,9 @@ IMMEDIATE ACTIONS BEFORE LAUNCH
 7. Add Google Analytics or a privacy-friendly alternative if you want conversion tracking.
 8. Publish a privacy policy if you collect/store personal data (GDPR/local law).
 9. Run PageSpeed Insights + securityheaders.com + schema validation after deploy.
-10. Commit all new files to Git: 404.html, sitemap.xml, robots.txt, favicon.svg,
-    og-image.svg, site.webmanifest, _headers / vercel.json / .htaccess / nginx-security.conf,
+10. Commit all new files to Git: 404.html, sitemap.xml, robots.txt, favicon.ico,
+    favicon-32.png, favicon-192.png, favicon-512.png, apple-touch-icon.png,
+    og-image.png, site.webmanifest, _headers / vercel.json / .htaccess / nginx-security.conf,
     SECURITY_CHECKLIST_2026.txt, SEO_AUDIT_2026.txt.
 
 NOTE: SEO ranking (#1 placement) cannot be guaranteed by code alone. The technical
