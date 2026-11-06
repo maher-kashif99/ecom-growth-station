@@ -9,10 +9,18 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';
 
-/admin.html
+/purbana.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/purbana
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
 /account.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/account
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
