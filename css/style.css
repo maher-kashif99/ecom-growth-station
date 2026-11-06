@@ -471,7 +471,7 @@ code{color:var(--ember);font-size:.85em}
   .hero-name{font-size:clamp(1.3rem,7vw,1.9rem);letter-spacing:.16em;margin-right:-.16em;line-height:1.25}
   .hero-sub{margin-top:.7rem;font-size:.56rem;letter-spacing:.2em;line-height:1.9}
   .hero-tag{margin-top:.9rem;font-size:1rem;line-height:1.55}
-  .hero-menu{position:relative;inset:auto;z-index:2;flex-wrap:wrap;gap:.7rem 1.3rem;padding:0 .5rem;margin-top:.1rem}
+  .hero-menu{position:relative;top:auto;right:auto;bottom:auto;left:auto;z-index:2;flex-wrap:wrap;gap:.7rem 1.3rem;padding:0 .5rem;margin-top:.1rem}
   .hero-menu a{font-size:.68rem;letter-spacing:.18em}
   [data-theme="light"] .hero-menu{bottom:auto}
   [data-theme="light"] .hero-menu a{padding:.55rem 1.1rem;font-size:.66rem}
