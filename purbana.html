@@ -22,10 +22,9 @@
   <link href="css/admin.css" rel="stylesheet">
 
   <!-- Security headers (defense in depth; also configure on your host) -->
-  <meta http-equiv="X-Frame-Options" content="DENY">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 
   <!-- JSON-LD: Organization -->
@@ -51,7 +50,7 @@
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <header class="admin-bar">
-  <a href="/" class="nav-logo" aria-label="Ecom Growth Station home"><img src="/media/photos/logo-mark.png" alt="" width="42" height="42" class="nav-logo-img"><span class="nav-logo-stack">EGS<small>Admin</small></span></a>
+  <a href="/" class="nav-logo" aria-label="EGS Admin home"><img src="/media/photos/logo-mark.png" alt="" width="42" height="42" class="nav-logo-img"><span class="nav-logo-stack">EGS<small>Admin</small></span></a>
   <div class="admin-bar-right">
     <span id="adminUser" class="admin-user"></span>
     <button id="logoutBtn" class="btn-mini" type="button" hidden>Log out</button>
@@ -105,7 +104,7 @@
 <!-- Detail modal -->
 <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><div class="modal-content p-3">
-    <div class="modal-header border-0"><div><div class="modal-cat" id="dType"></div><h5 class="modal-title" id="dName"></h5></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-header border-0"><div><div class="modal-cat" id="dType"></div><h2 class="modal-title" id="dName"></h2></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
     <div class="modal-body">
       <dl class="detail-list" id="dList"></dl>
       <div class="row g-3 mt-2">
