@@ -486,3 +486,50 @@ code{color:var(--ember);font-size:.85em}
   .nav-logo-stack{letter-spacing:.2em}
   .nav-logo small{display:none}
 }
+
+/* ===== Services dropdown ===== */
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-drop-btn{display:flex;align-items:center;gap:.35rem;appearance:none;background:none;border:0;font-family:inherit;font-size:.66rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);padding:.45rem .4rem;cursor:pointer;transition:color .3s;position:relative;white-space:nowrap}
+.nav-drop-btn::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--ember);transition:width .3s}
+.nav-drop-btn:hover,.nav-drop-btn.active,.nav-item.open .nav-drop-btn{color:#fff}
+.nav-drop-btn:hover::after,.nav-drop-btn.active::after,.nav-item.open .nav-drop-btn::after{width:100%}
+.nav-caret{width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform .3s;flex:0 0 auto}
+.nav-item.open .nav-caret{transform:rotate(-135deg)}
+.nav-dropdown{position:absolute;top:100%;left:-.8rem;z-index:20;display:none;min-width:16.5rem;margin:0;padding:.55rem 0;list-style:none;background:#050913;border:1px solid var(--line);box-shadow:0 24px 60px -18px rgba(0,0,0,.85)}
+.nav-item.open .nav-dropdown{display:block;animation:dropIn .2s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.nav-dropdown li{display:block;margin:0}
+.nav-dropdown a{display:block;position:static;width:auto;padding:.55rem 1.15rem;font-size:.62rem;line-height:1.35;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.nav-dropdown a::after{display:none}
+.nav-dropdown a:hover,.nav-dropdown a:focus-visible,.nav-dropdown a.active{color:#fff;background:rgba(28,120,214,.14)}
+.nav-dropdown a.active{color:var(--ember)}
+
+/* Keep the desktop nav on one line just above the mobile breakpoint. */
+@media (min-width:1200px) and (max-width:1279px){
+  [data-theme="dark"] .nav-links{gap:.65rem}
+}
+
+[data-theme="light"] .nav-drop-btn{color:var(--ink-soft)}
+[data-theme="light"] .nav-drop-btn:hover,[data-theme="light"] .nav-drop-btn.active,[data-theme="light"] .nav-item.open .nav-drop-btn{color:var(--blue)}
+[data-theme="light"] .nav-dropdown{background:var(--bg);border:0;border-radius:18px;box-shadow:var(--raised)}
+[data-theme="light"] .nav-dropdown a{color:var(--text);border-radius:12px;margin:.12rem .45rem;padding:.55rem .9rem}
+[data-theme="light"] .nav-dropdown a:hover,[data-theme="light"] .nav-dropdown a:focus-visible,[data-theme="light"] .nav-dropdown a.active{color:var(--blue);background:var(--bg);box-shadow:var(--inset-sm)}
+
+@media (max-width:1199px){
+  .nav-links{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain}
+  .nav-links > li:first-child{margin-top:auto}
+  .nav-links > li:last-child{margin-bottom:auto}
+  .nav-item.has-dropdown{flex-wrap:wrap;justify-content:center;width:100%;margin:0}
+  .nav-drop-btn{font-size:.66rem;line-height:1.2;letter-spacing:.2em;padding:.45rem .4rem;margin:0 auto;color:var(--ink)}
+  .nav-caret{width:6px;height:6px}
+  .nav-dropdown{position:static;display:none;min-width:0;width:100%;padding:.15rem 0 .35rem;background:transparent;border:0;box-shadow:none}
+  .nav-item.open .nav-dropdown{display:block;animation:none}
+  .nav-dropdown a{width:max-content;margin:0 auto;padding:.45rem 1.2rem;font-size:.68rem;line-height:1.3;letter-spacing:.14em;color:var(--ink-soft);white-space:normal;text-align:center}
+  [data-theme="light"] .nav-drop-btn{padding:.65rem 2rem;letter-spacing:.24em;border-radius:30px;box-shadow:var(--raised-sm);background:var(--bg);color:var(--ink)}
+  [data-theme="light"] .nav-drop-btn:hover,[data-theme="light"] .nav-drop-btn.active,[data-theme="light"] .nav-item.open .nav-drop-btn{color:var(--blue);box-shadow:var(--inset-sm)}
+  [data-theme="light"] .nav-dropdown{background:transparent;border:0;box-shadow:none}
+  [data-theme="light"] .nav-dropdown a{margin:0 auto;padding:.45rem 1.2rem;border-radius:20px;box-shadow:none}
+  [data-theme="light"] .nav-dropdown a:hover,[data-theme="light"] .nav-dropdown a:focus-visible,[data-theme="light"] .nav-dropdown a.active{color:var(--blue);background:var(--bg);box-shadow:var(--inset-sm)}
+}
+
+section[id], .anchor-alias{scroll-margin-top:calc(4vh + 5.5rem)}
