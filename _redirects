@@ -1,0 +1,13 @@
+# Permanent redirects from .html URLs to clean URLs
+/index.html / 301
+/ebay-account-management.html /ebay-account-management 301
+/virtual-assistant.html /virtual-assistant 301
+/services.html /services 301
+/hire.html /hire 301
+/academy.html /academy 301
+/contact.html /contact 301
+/team.html /team 301
+/gallery.html /gallery 301
+/join.html /join 301
+/account.html /account 301
+/purbana.html /purbana 301
