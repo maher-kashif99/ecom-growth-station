@@ -17,6 +17,8 @@ html[data-theme="dark"]{color-scheme:dark}
 html[data-theme="light"]{color-scheme:light}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+.text-link{color:var(--ember);text-decoration:underline;text-underline-offset:.2em}
+.text-link:hover{color:var(--ink)}
 ::selection{background:var(--blue);color:#fff}
 
 /* Letterbox bars */
@@ -212,6 +214,8 @@ select.form-control option{background:#050913;color:#fff}
 [data-theme="light"] .bar{display:none}
 [data-theme="light"] .site-nav{top:16px;left:50%;width:min(980px,calc(100% - 28px));transform:translateX(-50%);padding:.7rem 1.4rem;border-radius:60px;background:var(--bg);box-shadow:var(--raised-sm)}
 [data-theme="light"] .site-nav.scrolled{background:var(--bg);backdrop-filter:none}
+[data-theme="light"] .text-link{color:var(--blue)}
+[data-theme="light"] .text-link:hover{color:var(--ink)}
 [data-theme="light"] .theme-toggle{border:0;box-shadow:var(--raised-sm);color:var(--blue)}
 [data-theme="light"] .theme-toggle:hover{color:var(--ink)}
 [data-theme="light"] .nav-links{gap:.5rem}

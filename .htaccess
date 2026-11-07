@@ -9,9 +9,13 @@
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';"
   Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/purbana.html
+  Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/purbana
   Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/account.html
+  Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/account
   Header set Cache-Control "no-store" env=REQUEST_URI=/purbana.html
+  Header set Cache-Control "no-store" env=REQUEST_URI=/purbana
   Header set Cache-Control "no-store" env=REQUEST_URI=/account.html
+  Header set Cache-Control "no-store" env=REQUEST_URI=/account
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -19,6 +23,14 @@
   # Canonical home URL: /index.html -> /
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^ / [R=301,L]
+  # Redirect .html URLs to their extensionless canonical URLs
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  # Serve extensionless URLs from the matching .html file
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

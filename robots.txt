@@ -5,7 +5,8 @@ User-agent: *
 Allow: /
 
 # Keep the private admin dashboard and account area out of search indexes
-Disallow: /account.html
+Disallow: /account
+Disallow: /purbana
 
 # Sitemap location
 Sitemap: https://ecomgrowthstation.store/sitemap.xml

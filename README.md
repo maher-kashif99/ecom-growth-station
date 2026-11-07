@@ -3,7 +3,7 @@
 Static website (HTML/CSS/JS, no build step) with a Supabase database, optional visitor accounts and a private admin dashboard.
 
 ## Pages
-`index.html` Home · `services.html` · `academy.html` · `team.html` · `gallery.html` (video + photos) · `hire.html` (hire us / give us work) · `join.html` · `contact.html` · `account.html` (visitor sign-up, sign-in and enquiry history) · `purbana.html` (private)
+`index.html` Home · `services.html` · `ebay-account-management.html` (eBay account management) · `virtual-assistant.html` (eBay virtual assistant) · `academy.html` · `team.html` · `gallery.html` (video + photos) · `hire.html` (hire us / give us work) · `join.html` · `contact.html` · `account.html` (visitor sign-up, sign-in and enquiry history) · `purbana.html` (private)
 
 ## 1. Connect Supabase (5 minutes)
 1. Create a project at https://supabase.com.
@@ -14,7 +14,7 @@ Static website (HTML/CSS/JS, no build step) with a Supabase database, optional v
 3. **Project Settings > API**: copy the **Project URL** and the **anon public** key into `js/config.js`.
    (The anon key is meant to be public. Never put the `service_role` key in this site.)
 4. **Authentication > Providers > Email**: keep **"Allow new users to sign up"** ON so visitors can create their own accounts at `account.html`. Keep **"Confirm email"** ON so addresses are verified before sign-in. If signup returns *"Signups not allowed for this instance"*, this switch is OFF in the dashboard.
-5. **Authentication > URL Configuration**: set the **Site URL** to `https://ecomgrowthstation.store` and add `https://ecomgrowthstation.store/account.html` to the **Redirect URLs** list. This makes confirmation and password-reset emails return to the account page (including admin resets started from `purbana.html`).
+5. **Authentication > URL Configuration**: set the **Site URL** to `https://ecomgrowthstation.store` and add `https://ecomgrowthstation.store/account` to the **Redirect URLs** list. Also keep `https://ecomgrowthstation.store/account.html` in the list if it is already there, because older reset links redirect to the clean URL. This makes confirmation and password-reset emails return to the account page (including admin resets started from `purbana.html`).
 6. **Authentication > Users > Add user**: create the admin (email + strong password, tick "Auto confirm"). Visitors can also register themselves at `account.html`; registering does **not** give admin access.
 7. In the SQL Editor run (with the admin's real email):
    ```sql
