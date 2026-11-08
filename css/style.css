@@ -505,8 +505,18 @@ code{color:var(--ember);font-size:.85em}
 .nav-dropdown a.active{color:var(--ember)}
 
 /* Keep the desktop nav on one line just above the mobile breakpoint. */
-@media (min-width:1200px) and (max-width:1279px){
+@media (min-width:1200px) and (max-width:1439px){
   [data-theme="dark"] .nav-links{gap:.65rem}
+  [data-theme="dark"] .nav-links > li > a,
+  [data-theme="dark"] .nav-links > li > .nav-drop-btn{white-space:nowrap}
+}
+/* The Workspace item makes the narrowest desktop header tight. */
+@media (min-width:1200px) and (max-width:1279px){
+  .site-nav{padding-left:1.5rem;padding-right:1.5rem}
+  .theme-label{display:none}
+  [data-theme="dark"] .nav-links{gap:.35rem}
+  [data-theme="light"] .nav-links{gap:0}
+  [data-theme="light"] .nav-links a{padding:.6rem .65rem}
 }
 
 [data-theme="light"] .nav-drop-btn{color:var(--ink-soft)}

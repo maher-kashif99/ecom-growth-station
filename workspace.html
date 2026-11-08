@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="language" content="English">
+  <meta name="description" content="Private team workspace for Ecom Growth Station. This page is not indexed.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark light">
+  <script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('egs-theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') {
+      var match = document.cookie.match(/(?:^|; )egs-theme=(light|dark)/);
+      if (match) theme = match[1];
+    }
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#e4e8ef');
+    }
+  })();
+  </script>
+  <title>Team Workspace | Ecom Growth Station</title>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/admin.css" rel="stylesheet">
+  <link href="css/workspace.css" rel="stylesheet">
+
+  <!-- Security headers (defense in depth; also configured on the host) -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+</head>
+<body class="ws-body">
+
+<header class="ws-bar">
+  <a href="/" class="ws-brand" aria-label="Ecom Growth Station home">
+    <img src="/media/photos/logo-mark.png" alt="" width="38" height="38">
+    <span class="ws-brand-text">EGS<small>Team Workspace</small></span>
+  </a>
+  <div class="ws-bar-right">
+    <span id="wsUser" class="ws-user"></span>
+    <a id="wsAdminLink" href="/purbana" class="btn-mini" hidden>Admin</a>
+    <a href="/account" class="btn-mini">Account</a>
+    <button id="wsTheme" class="btn-mini" type="button" aria-pressed="false">Day view</button>
+    <button id="wsLogout" class="btn-mini" type="button" hidden>Log out</button>
+  </div>
+</header>
+
+<main class="ws-main">
+  <div id="notConfigured" class="callout" hidden>
+    Supabase is not configured yet. Open <code>js/config.js</code> and add your Project URL and anon key (see <code>README.md</code>).
+  </div>
+
+  <!-- Signed out -->
+  <section id="authView" class="ws-auth" hidden>
+    <p class="eyebrow">Team Workspace</p>
+    <h1 class="ws-auth-title">Sign in</h1>
+    <p class="ws-auth-sub">Use the Ecom Growth Station account your workspace admin gave you. Team members see only the teams and tasks assigned to them.</p>
+    <form id="wsLoginForm" novalidate>
+      <label class="ws-field" for="wsLoginEmail"><span>Email address</span>
+        <input id="wsLoginEmail" type="email" class="form-control" placeholder="you@example.com" autocomplete="username" required>
+      </label>
+      <label class="ws-field" for="wsLoginPass"><span>Password</span>
+        <input id="wsLoginPass" type="password" class="form-control" placeholder="Your password" autocomplete="current-password" required>
+      </label>
+      <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+        <button id="wsLoginBtn" class="btn btn-glow" type="submit">Sign In</button>
+        <a class="ws-link" href="/account">Forgot password?</a>
+      </div>
+      <span id="wsLoginStatus" class="ws-status" role="status" aria-live="polite"></span>
+    </form>
+    <p class="ws-help">No workspace access yet? Sign in to your <a class="ws-link" href="/account">account page</a> or ask an admin to add your email to a team.</p>
+  </section>
+
+  <!-- Signed in -->
+  <section id="appView" hidden>
+    <div id="setupNotice" class="ws-setup" hidden>
+      <strong>Workspace setup required.</strong> The workspace tables are not in Supabase yet (or the schema is out of date). Open <strong>Supabase Dashboard → SQL Editor</strong>, paste all of <code>supabase/schema.sql</code> and click <strong>Run</strong>. Then refresh this page. The file is safe to run more than once.
+    </div>
+
+    <div id="accessNotice" class="ws-access" hidden>
+      <h2>No team access yet</h2>
+      <p>Your account is signed in, but it is not part of a workspace team. Ask an admin to add you in <strong>Workspace → Members</strong>.</p>
+      <a href="/account" class="btn-mini">Open my account</a>
+    </div>
+
+    <div id="appInner" hidden>
+      <div class="ws-hero">
+        <div>
+          <p class="eyebrow">Private Workspace</p>
+          <h1>Teams, Tasks &amp; Reports.</h1>
+          <p id="wsRoleLine">Signed in</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span id="wsRole" class="ws-role">Member</span>
+          <button id="wsRefresh" class="btn-mini" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="ws-layout">
+        <nav class="ws-nav" aria-label="Workspace sections">
+          <button class="ws-nav-btn active" type="button" data-view="overview">Overview</button>
+          <button class="ws-nav-btn" type="button" data-view="tasks">Tasks <span id="navTaskCount" class="ws-nav-count">0</span></button>
+          <button class="ws-nav-btn" type="button" data-view="reports">Reports <span id="navReportCount" class="ws-nav-count">0</span></button>
+          <button class="ws-nav-btn" type="button" data-view="teams">Teams</button>
+          <button class="ws-nav-btn" type="button" data-view="members">Members</button>
+        </nav>
+
+        <div class="ws-content">
+          <!-- Overview -->
+          <section id="viewOverview" class="ws-view">
+            <div class="ws-stat-grid">
+              <div class="ws-stat"><strong id="ovOpen">0</strong><span>Open tasks</span></div>
+              <div class="ws-stat"><strong id="ovReview">0</strong><span>Awaiting review</span></div>
+              <div class="ws-stat"><strong id="ovApproved">0</strong><span>Approved</span></div>
+              <div class="ws-stat"><strong id="ovReports">0</strong><span>Reports</span></div>
+              <div class="ws-stat"><strong id="ovProducts">0</strong><span>Products</span></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="ws-panel h-100">
+                  <div class="ws-panel-head">
+                    <h2>Priority tasks</h2>
+                    <button class="btn-mini" type="button" data-view="tasks">All tasks</button>
+                  </div>
+                  <div id="ovTaskList"></div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="ws-panel h-100">
+                  <div class="ws-panel-head">
+                    <h2>Recent reports</h2>
+                    <button class="btn-mini" type="button" data-view="reports">All reports</button>
+                  </div>
+                  <div id="ovReportList"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tasks -->
+          <section id="viewTasks" class="ws-view" hidden>
+            <div class="ws-panel">
+              <div class="ws-panel-head">
+                <h2>Tasks</h2>
+                <button id="taskNewBtn" class="btn btn-glow" type="button" data-admin-only hidden>New Task</button>
+              </div>
+              <div class="ws-toolbar">
+                <input id="taskSearch" class="form-control" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+                <select id="taskTeam" class="form-control" aria-label="Filter tasks by team"><option value="">All teams</option></select>
+                <select id="taskStatus" class="form-control" aria-label="Filter tasks by status">
+                  <option value="">Any status</option>
+                  <option value="todo">To do</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="submitted">Awaiting review</option>
+                  <option value="approved">Approved</option>
+                  <option value="changes_requested">Changes requested</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <button id="taskRefresh" class="btn-mini" type="button">Refresh</button>
+              </div>
+              <p id="taskCount" class="ws-panel-note" role="status" aria-live="polite"></p>
+              <div id="taskList"></div>
+            </div>
+          </section>
+
+          <!-- Reports -->
+          <section id="viewReports" class="ws-view" hidden>
+            <div class="ws-panel">
+              <div class="ws-panel-head">
+                <h2>Reports</h2>
+                <button id="reportExportBtn" class="btn-mini" type="button">Export XLSX</button>
+              </div>
+              <div class="ws-toolbar">
+                <select id="reportTeam" class="form-control" aria-label="Filter reports by team"><option value="">All teams</option></select>
+                <select id="reportType" class="form-control" aria-label="Filter reports by type">
+                  <option value="">All types</option>
+                  <option value="product_hunting">Product hunting</option>
+                  <option value="listing">Listing</option>
+                  <option value="management">Management</option>
+                  <option value="general">General</option>
+                </select>
+                <select id="reportStatus" class="form-control" aria-label="Filter reports by status">
+                  <option value="">Any status</option>
+                  <option value="submitted">Awaiting review</option>
+                  <option value="approved">Approved</option>
+                  <option value="changes_requested">Changes requested</option>
+                </select>
+                <button id="reportRefresh" class="btn-mini" type="button">Refresh</button>
+              </div>
+              <p id="reportCount" class="ws-panel-note" role="status" aria-live="polite"></p>
+              <div id="reportList"></div>
+            </div>
+          </section>
+
+          <!-- Teams -->
+          <section id="viewTeams" class="ws-view" hidden>
+            <div class="ws-panel">
+              <div class="ws-panel-head">
+                <h2>Divisions &amp; Teams</h2>
+                <button id="teamNewBtn" class="btn btn-glow" type="button" data-admin-only hidden>New Team</button>
+              </div>
+              <p class="ws-note">Divisions sit at the top (eBay, Walmart, Etsy). Teams sit inside a division, for example Product Hunting, Listing and Management inside eBay.</p>
+              <div id="teamList"></div>
+            </div>
+          </section>
+
+          <!-- Members -->
+          <section id="viewMembers" class="ws-view" hidden>
+            <div class="ws-panel">
+              <div class="ws-panel-head">
+                <h2>Team Members</h2>
+                <button id="memberAddBtn" class="btn btn-glow" type="button" data-admin-only hidden>Add Member</button>
+              </div>
+              <div class="ws-toolbar">
+                <select id="memberTeam" class="form-control" aria-label="Filter members by team"><option value="">All teams</option></select>
+                <button id="memberRefresh" class="btn-mini" type="button">Refresh</button>
+              </div>
+              <p id="memberCount" class="ws-panel-note" role="status" aria-live="polite"></p>
+              <div class="ws-table-wrap">
+                <table class="ws-member-table">
+                  <thead><tr><th>Name</th><th>Email</th><th>Team</th><th>Role</th><th>Added</th><th></th></tr></thead>
+                  <tbody id="memberList"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ws-footer">
+  <p>Ecom Growth Station · Internal team workspace · <a class="ws-link" href="/">Back to site</a></p>
+</footer>
+
+<div id="wsToast" class="ws-toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Task modal (admin) -->
+<div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="ws-modal-title" id="taskModalTitle">New task</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="taskForm" novalidate>
+          <input type="hidden" id="taskId">
+          <label class="ws-field" for="taskTitle"><span>Task title</span>
+            <input id="taskTitle" class="form-control" type="text" maxlength="200" required>
+          </label>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="ws-field" for="taskTeamSel"><span>Team</span>
+                <select id="taskTeamSel" class="form-control" required></select>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="taskType"><span>Task type</span>
+                <select id="taskType" class="form-control">
+                  <option value="product_hunting">Product hunting</option>
+                  <option value="listing">Listing</option>
+                  <option value="management">Management</option>
+                  <option value="general">General</option>
+                </select>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="taskAssignee"><span>Assign to</span>
+                <select id="taskAssignee" class="form-control"><option value="">Unassigned</option></select>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="taskPriority"><span>Priority</span>
+                <select id="taskPriority" class="form-control">
+                  <option value="low">Low</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="taskDue"><span>Due date</span>
+                <input id="taskDue" class="form-control" type="date">
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="taskStatusSel"><span>Status</span>
+                <select id="taskStatusSel" class="form-control">
+                  <option value="todo">To do</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="submitted">Awaiting review</option>
+                  <option value="approved">Approved</option>
+                  <option value="changes_requested">Changes requested</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <label class="ws-field" for="taskInstructions"><span>Instructions</span>
+            <textarea id="taskInstructions" class="form-control" rows="4" maxlength="5000" placeholder="What should the team member do? Add targets, marketplaces or links."></textarea>
+          </label>
+          <div id="taskTransferInfo" class="ws-transfer-info" hidden></div>
+          <span id="taskStatusMsg" class="ws-status" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button id="taskDelete" class="btn-mini danger" type="button" hidden>Delete task</button>
+        <div class="ms-auto d-flex flex-wrap gap-2">
+          <button class="btn-mini" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button id="taskSave" class="btn btn-glow" type="button">Create task</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Submit report modal (team member) -->
+<div class="modal fade" id="submitModal" tabindex="-1" aria-labelledby="submitModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="ws-modal-title" id="submitModalTitle">Submit report</h2>
+          <p id="submitMeta" class="ws-meta mt-1"></p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="submitInstructions" class="ws-transfer-info" hidden></div>
+        <div id="submitTransferInfo" class="ws-transfer-info" hidden></div>
+        <div id="productSection" hidden>
+          <div class="ws-panel-head">
+            <h3>Products</h3>
+            <button id="addProductBtn" class="btn-mini" type="button">Add another product</button>
+          </div>
+          <div id="productRows"></div>
+        </div>
+        <label class="ws-field" for="submitSummary"><span>Summary / notes</span>
+          <textarea id="submitSummary" class="form-control" rows="4" maxlength="5000" placeholder="What did you complete? Add context for the reviewer."></textarea>
+        </label>
+        <span id="submitStatusMsg" class="ws-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-mini" type="button" data-bs-dismiss="modal">Cancel</button>
+        <button id="submitSave" class="btn btn-glow" type="button">Submit report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Report detail / review modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="ws-modal-title" id="reportModalTitle">Report</h2>
+          <p id="reportMeta" class="ws-meta mt-1"></p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="reportSummary" class="ws-desc" style="white-space:pre-wrap"></p>
+        <div id="reportProductsWrap" hidden>
+          <div class="ws-panel-head"><h3>Products</h3><span id="reportProductCount" class="ws-panel-note"></span></div>
+          <div class="ws-table-wrap">
+            <table class="ws-product-table">
+              <thead><tr><th>#</th><th>Product</th><th>Source / supplier</th><th>Cost</th><th>Sale</th><th>Qty</th><th>Category</th><th>Notes</th></tr></thead>
+              <tbody id="reportProducts"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="reportTransferNote" class="ws-transfer-info" hidden></div>
+        <div id="reportReviewNote" class="ws-transfer-info" hidden></div>
+        <div id="reportReview" class="ws-review" hidden>
+          <h4>Review this report</h4>
+          <label class="ws-field" for="reviewNotes"><span>Review notes (visible to the team member)</span>
+            <textarea id="reviewNotes" class="form-control" rows="3" maxlength="5000" placeholder="What is approved, or what needs changing?"></textarea>
+          </label>
+          <div class="ws-review-actions">
+            <button id="reviewApprove" class="btn btn-glow" type="button">Approve</button>
+            <button id="reviewChanges" class="btn-mini" type="button">Request changes</button>
+          </div>
+        </div>
+        <span id="reportStatusMsg" class="ws-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="modal-footer">
+        <div class="d-flex flex-wrap gap-2 me-auto">
+          <button id="reportExport" class="btn-mini" type="button">Export XLSX</button>
+          <button id="reportTransfer" class="btn-mini" type="button" data-admin-only hidden>Transfer products</button>
+          <button id="reportTaskBtn" class="btn-mini" type="button" data-admin-only hidden>Open task</button>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button id="reportRevise" class="btn-mini" type="button" hidden>Revise report</button>
+          <button class="btn-mini" type="button" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer modal -->
+<div class="modal fade" id="transferModal" tabindex="-1" aria-labelledby="transferModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="ws-modal-title" id="transferModalTitle">Transfer products</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="transferInfo" class="ws-transfer-info"></p>
+        <form id="transferForm" novalidate>
+          <label class="ws-field" for="transferTarget"><span>Send to team</span>
+            <select id="transferTarget" class="form-control" required></select>
+          </label>
+          <label class="ws-field" for="transferTitle"><span>New task title</span>
+            <input id="transferTitle" class="form-control" type="text" maxlength="200" required>
+          </label>
+          <label class="ws-field" for="transferInstructions"><span>Instructions for the receiving team</span>
+            <textarea id="transferInstructions" class="form-control" rows="4" maxlength="5000"></textarea>
+          </label>
+          <span id="transferStatusMsg" class="ws-status" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-mini" type="button" data-bs-dismiss="modal">Cancel</button>
+        <button id="transferSave" class="btn btn-glow" type="button">Create Linked Task</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Team modal -->
+<div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="teamModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="ws-modal-title" id="teamModalTitle">New team</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="teamForm" novalidate>
+          <input type="hidden" id="teamId">
+          <label class="ws-field" for="teamName"><span>Team name</span>
+            <input id="teamName" class="form-control" type="text" maxlength="80" required>
+          </label>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="ws-field" for="teamParent"><span>Inside division</span>
+                <select id="teamParent" class="form-control"><option value="">Top-level division</option></select>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="teamDivision"><span>Division</span>
+                <select id="teamDivision" class="form-control">
+                  <option value="ebay">eBay</option>
+                  <option value="walmart">Walmart</option>
+                  <option value="etsy">Etsy</option>
+                  <option value="amazon">Amazon</option>
+                  <option value="general">General</option>
+                </select>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="ws-field" for="teamSort"><span>Sort order</span>
+                <input id="teamSort" class="form-control" type="number" min="0" max="9999" value="100">
+              </label>
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <label class="form-check ws-field mb-0" for="teamActive">
+                <input id="teamActive" class="form-check-input" type="checkbox" checked>
+                <span class="form-check-label">Active team</span>
+              </label>
+            </div>
+          </div>
+          <label class="ws-field" for="teamDescription"><span>Description</span>
+            <textarea id="teamDescription" class="form-control" rows="3" maxlength="500" placeholder="What does this team do?"></textarea>
+          </label>
+          <span id="teamStatusMsg" class="ws-status" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button id="teamDelete" class="btn-mini danger" type="button" hidden>Delete team</button>
+        <div class="ms-auto d-flex flex-wrap gap-2">
+          <button class="btn-mini" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button id="teamSave" class="btn btn-glow" type="button">Create team</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add member modal -->
+<div class="modal fade" id="memberModal" tabindex="-1" aria-labelledby="memberModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="ws-modal-title" id="memberModalTitle">Add team member</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="memberForm" novalidate>
+          <label class="ws-field" for="memberTeamSel"><span>Team</span>
+            <select id="memberTeamSel" class="form-control" required></select>
+          </label>
+          <label class="ws-field" for="memberUser"><span>Account</span>
+            <select id="memberUser" class="form-control" required></select>
+          </label>
+          <label class="ws-field" for="memberRole"><span>Role</span>
+            <select id="memberRole" class="form-control">
+              <option value="member">Member</option>
+              <option value="lead">Team lead</option>
+            </select>
+          </label>
+          <p class="ws-help">The person must already have an Ecom Growth Station account. If they do not, create the account first in Supabase → Authentication → Users or on the account page.</p>
+          <span id="memberStatusMsg" class="ws-status" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-mini" type="button" data-bs-dismiss="modal">Cancel</button>
+        <button id="memberSave" class="btn btn-glow" type="button">Add Member</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/local-links.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/workspace.js"></script>
+</body>
+</html>

@@ -12,10 +12,14 @@
   Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/purbana
   Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/account.html
   Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/account
+  Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/workspace.html
+  Header set X-Robots-Tag "noindex, nofollow" env=REQUEST_URI=/workspace
   Header set Cache-Control "no-store" env=REQUEST_URI=/purbana.html
   Header set Cache-Control "no-store" env=REQUEST_URI=/purbana
   Header set Cache-Control "no-store" env=REQUEST_URI=/account.html
   Header set Cache-Control "no-store" env=REQUEST_URI=/account
+  Header set Cache-Control "no-store" env=REQUEST_URI=/workspace.html
+  Header set Cache-Control "no-store" env=REQUEST_URI=/workspace
 </IfModule>
 
 <IfModule mod_rewrite.c>

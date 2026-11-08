@@ -24,3 +24,11 @@
 /account
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/workspace.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/workspace
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

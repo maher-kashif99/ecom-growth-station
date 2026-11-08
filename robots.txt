@@ -7,6 +7,7 @@ Allow: /
 # Keep the private admin dashboard and account area out of search indexes
 Disallow: /account
 Disallow: /purbana
+Disallow: /workspace
 
 # Sitemap location
 Sitemap: https://ecomgrowthstation.store/sitemap.xml

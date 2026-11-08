@@ -95,10 +95,20 @@
       : '';
 
     loadProfile(user);
+    loadWorkspaceLink();
     if (loadedUserId !== user.id) {
       loadedUserId = user.id;
       loadEnquiries(user);
     }
+  }
+
+  function loadWorkspaceLink() {
+    var link = $('workspaceLink');
+    if (!link) return;
+    link.hidden = true;
+    sb.rpc('workspace_has_access').then(function (res) {
+      if (!res.error && res.data === true) link.hidden = false;
+    }, function () {});
   }
 
   function loadProfile(user) {
