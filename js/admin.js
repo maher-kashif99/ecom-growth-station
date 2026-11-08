@@ -133,7 +133,24 @@
     Object.keys(d).forEach(function (k) { add(LABELS[k] || k, String(d[k])); });
     $('dStatus').value = STATUSES.indexOf(current.status) > -1 ? current.status : 'new';
     $('dNotes').value = current.notes || '';
-    $('dMail').href = 'mailto:' + current.email + '?subject=' + encodeURIComponent('Re: your enquiry to Ecom Growth Station');
+    var d = current.details || {};
+    var subject = encodeURIComponent('Re: your enquiry to Ecom Growth Station');
+    var body = encodeURIComponent(
+      'Hi ' + (d.name || current.name) + ',\n\n' +
+      'Thank you for your enquiry to Ecom Growth Station.\n\n' +
+      'Enquiry details:\n' +
+      '- Name: ' + (d.name || current.name) + '\n' +
+      '- Email: ' + (d.email || current.email) + '\n' +
+      '- Service: ' + (d.service || current.service || '-') + '\n' +
+      '- Message: ' + (d.message || '-') + '\n\n' +
+      '---\n' +
+      'Ecom Growth Station\n' +
+      'ecomgrowthstation00547@gmail.com · +92 345 7077263 · Pakistan'
+    );
+    // Open Gmail compose in a browser tab instead of a desktop mail client (Outlook).
+    $('dMail').href = 'https://mail.google.com/mail/?view=compose&to=' +
+      encodeURIComponent(current.email) + '&su=' + subject + '&body=' + body;
+    $('dMail').target = '_blank';
     modal.show();
   }
 
