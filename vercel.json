@@ -1,7 +1,15 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/README.md", "destination": "/404", "permanent": false },
+    { "source": "/TECH_STACK_AND_IMPLEMENTATION.md", "destination": "/404", "permanent": false },
+    { "source": "/SECURITY_CHECKLIST_2026.txt", "destination": "/404", "permanent": false },
+    { "source": "/SEO_AUDIT_2026.txt", "destination": "/404", "permanent": false },
+    { "source": "/supabase/:path*", "destination": "/404", "permanent": false },
+    { "source": "/docs/:path*", "destination": "/404", "permanent": false },
+    { "source": "/nginx-security.conf", "destination": "/404", "permanent": false },
+    { "source": "/vercel.json", "destination": "/404", "permanent": false }
   ],
   "headers": [
     {

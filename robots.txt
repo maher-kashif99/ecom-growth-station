@@ -9,5 +9,14 @@ Disallow: /account
 Disallow: /purbana
 Disallow: /workspace
 
+# Internal documentation and database files are not public content
+Disallow: /docs/
+Disallow: /supabase/
+Disallow: /README.md
+Disallow: /SECURITY_CHECKLIST_2026.txt
+Disallow: /SEO_AUDIT_2026.txt
+Disallow: /nginx-security.conf
+Disallow: /vercel.json
+
 # Sitemap location
 Sitemap: https://ecomgrowthstation.store/sitemap.xml

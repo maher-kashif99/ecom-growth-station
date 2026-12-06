@@ -1,0 +1,15 @@
+# Cloudflare Workers static assets: do not upload internal/private files.
+# This file is ignored by Cloudflare Pages; _redirects also blocks these paths.
+README.md
+TECH_STACK_AND_IMPLEMENTATION.md
+SECURITY_CHECKLIST_2026.txt
+SEO_AUDIT_2026.txt
+docs/
+supabase/
+email-templates/
+nginx-security.conf
+.htaccess
+vercel.json
+.git/
+.env
+.assetsignore

@@ -270,7 +270,13 @@
 
   if (dropItem && dropBtn && dropMenu) {
     dropBtn.addEventListener('click', function () {
-      setDropdown(!dropItem.classList.contains('open'));
+      /* On desktop the menu may already be open from hover; keep it open
+         instead of toggling it closed on the first click. */
+      if (desktopNav.matches) {
+        setDropdown(true);
+      } else {
+        setDropdown(!dropItem.classList.contains('open'));
+      }
     });
 
     dropBtn.addEventListener('keydown', function (e) {
@@ -371,6 +377,8 @@
 
   /* ---------- Gallery filter + lightbox ---------- */
   var filterBtns = document.querySelectorAll('.filter');
+  var photoGrid = document.getElementById('photoGrid');
+  var galleryEmpty = document.getElementById('galleryEmpty');
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       filterBtns.forEach(function (b) { b.classList.remove('active'); });
@@ -379,6 +387,15 @@
       document.querySelectorAll('.gal-item').forEach(function (it) {
         it.style.display = (f === 'all' || it.dataset.cat === f) ? '' : 'none';
       });
+      if (galleryEmpty) {
+        var shown = 0;
+        if (photoGrid) {
+          photoGrid.querySelectorAll('.gal-item').forEach(function (it) {
+            if (it.style.display !== 'none') shown++;
+          });
+        }
+        galleryEmpty.hidden = !(f !== 'all' && shown === 0);
+      }
     });
   });
   var photoModalEl = document.getElementById('photoModal');
@@ -422,17 +439,22 @@
     var button = form.querySelector('button[type=submit]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = true, lines = [], details = {}, pick = '', trap = '';
+      var ok = true, emailBad = false, lines = [], details = {}, pick = '', trap = '';
       form.querySelectorAll('[name]').forEach(function (f) {
         if (f.name === 'website') { trap = f.value; return; }
         f.classList.remove('is-invalid');
         var v = (f.value || '').trim();
-        var bad = (f.required && !v) || (f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        var badEmail = f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        var bad = (f.required && !v) || badEmail;
         if (bad) { f.classList.add('is-invalid'); ok = false; }
+        if (badEmail) emailBad = true;
         if (v) { lines.push((f.dataset.label || f.name) + ': ' + v); details[f.name] = v; }
         if ((f.name === 'service' || f.name === 'track') && v) pick = v;
       });
-      if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; return; }
+      if (!ok) {
+        status.textContent = emailBad ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.';
+        return;
+      }
       if (trap) { status.textContent = 'Thanks! We will be in touch soon.'; form.reset(); return; } // bots
 
       if (sb) {

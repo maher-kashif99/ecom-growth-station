@@ -5,6 +5,11 @@ Site: Static HTML/CSS/JS (9 pages) + Supabase backend + private admin dashboard
 Audit date: 2026-11-02
 Hosting target: Netlify / Vercel / Cloudflare Pages / Apache / Nginx (static host)
 
+STATUS NOTE (2026-12-06): This is a historical audit, kept for reference only.
+The admin page is now purbana.html, the site has 14 pages, HTTPS/HSTS and the
+security headers are live, and the anonymous database reads are denied. Do not
+treat the "NOT APPLIED" items below as the current status.
+
 LEGEND
   [APPLIED]   Control is implemented in code and/or documented host config.
   [PARTIAL]   Control is partially implemented; needs host/server config or action.

@@ -4,7 +4,7 @@
  * - Clicking the card opens the picture BIG in a lightbox (with a button to the offer page).
  *
  * USAGE: add this before </body> on every page you want it on:
- *   <script src="promo-slide.js" defer></script>
+ *   <script src="js/promo-slide.js" defer></script>
  */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
   // ====== EDIT THIS PART ======
   var PROMO = {
     id: 'walmart-service-nov-2026',          // change this id for each new ad
-    image: 'media/photos/walmart_ad1.jpeg',  // path to your ad picture
+    image: '/media/photos/walmart_ad1.jpeg',  // path to your ad picture
     alt: 'New Walmart account management service',
     link: 'hire.html',                       // where the button in the big view goes
     buttonText: 'Get this service',          // text of that button ('' = no button)

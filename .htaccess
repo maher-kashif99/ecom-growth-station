@@ -1,6 +1,9 @@
 # Apache .htaccess - security + SEO headers
 # Place this in the site root (Apache hosts with mod_headers/mod_rewrite)
 
+# Serve the branded 404 page for unknown URLs
+ErrorDocument 404 /404.html
+
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "DENY"
   Header always set X-Content-Type-Options "nosniff"
@@ -39,3 +42,7 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# Block internal/private files from the public deployment (SEC-001)
+RedirectMatch 404 ^/(?:README\.md|TECH_STACK_AND_IMPLEMENTATION\.md|SECURITY_CHECKLIST_2026\.txt|SEO_AUDIT_2026\.txt|nginx-security\.conf|vercel\.json|\.htaccess|\.assetsignore|\.env)$
+RedirectMatch 404 ^/(?:supabase|docs)/

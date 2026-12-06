@@ -5,6 +5,11 @@ Site: Static HTML/CSS/JS (11 pages including 404 and account) + Supabase backend
 Audit date: 2026-11-02
 Target: e-commerce account management, order processing, product hunting, academy
 
+STATUS NOTE (2026-12-06): This is a historical audit, kept for reference only.
+The site now has 14 pages, a privacy policy, clean URLs, a branded 404 page and
+the current sitemap. Do not treat the "NOT APPLIED" items below as the current
+status.
+
 LEGEND
   [APPLIED]    Implemented in code / files created.
   [PARTIAL]    Partially implemented; needs host setup or manual action.
