@@ -131,7 +131,7 @@ LEGEND
 ================================================================================
 [APPLIED]  Content helps intended audience — Service explanations, academy, contact info.
 [APPLIED]  Original information/value — Original copy about the business.
-[APPLIED]  Claims accurate/verifiable — "5–7 years experience", no income guarantees
+[APPLIED]  Claims accurate/verifiable — "7+ years experience", no income guarantees
            (explicit disclaimers present).
 [APPLIED]  Author/reviewer info — Team page lists the founder, team lead and academy lead
            with named roles and experience.

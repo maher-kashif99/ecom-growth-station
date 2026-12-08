@@ -60,7 +60,7 @@
   <!-- Security headers (defense in depth; also configure on your host) -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://*.supabase.co https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://cloudflareinsights.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 
   <!-- JSON-LD: Organization -->
@@ -121,6 +121,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="bar bar-top"></div>
@@ -159,6 +160,7 @@
         <form id="contactForm" class="form-card reveal" data-subject="Website enquiry" data-type="contact" novalidate>
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
   <div class="row g-3"><div class="col-md-6"><input name="name" data-label="Full name" type="text" class="form-control" placeholder="Full name *" required></div><div class="col-md-6"><input name="email" data-label="Email address" type="email" class="form-control" placeholder="Email address *" required></div><div class="col-md-6"><select name="service" data-label="Topic" class="form-control" required><option value="">Topic *</option><option>Hire us for account management</option><option>Give you a task</option><option>Academy / training</option><option>Join the team</option><option>LLC / LTD assistance</option><option>Something else</option></select></div><div class="col-12"><textarea name="message" data-label="Your message" rows="6" class="form-control" placeholder="Your message *" required></textarea></div>
+    <div class="col-12"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGmGOCDer_q367kM" data-theme="dark" data-size="flexible"></div></div>
     <div class="col-12"><button type="submit" class="btn btn-glow">Send Message</button><span class="form-status"></span></div>
   </div>
 
@@ -173,7 +175,7 @@
     <div class="row g-5">
       <div class="col-lg-4">
         <div class="footer-brand">Ecom Growth Station</div>
-        <p>An experienced e-commerce team (5–7 years) that manages marketplace accounts, processes orders, hunts products, assists with LLC &amp; LTD formation and teaches digital commerce skills.</p>
+        <p>An experienced e-commerce team (7+ years) that manages marketplace accounts, processes orders, hunts products, assists with LLC &amp; LTD formation and teaches digital commerce skills.</p>
       </div>
       <div class="col-6 col-lg-2"><h2 class="footer-heading">Company</h2><ul>
         <li><a href="/">Home</a></li><li><a href="services">Services</a></li><li><a href="academy">Academy</a></li><li><a href="team">Team</a></li><li><a href="gallery">Gallery</a></li><li><a href="join">Join Us</a></li><li><a href="privacy">Privacy Policy</a></li></ul></div>

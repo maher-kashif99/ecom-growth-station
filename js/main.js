@@ -433,22 +433,28 @@
     });
   }
 
-  /* ---------- Forms: validate, save to Supabase (fallback: open mail app) ---------- */
+  /* ---------- Forms: validate, CAPTCHA check, POST to /api/submit ---------- */
   document.querySelectorAll('form[data-subject]').forEach(function (form) {
     var status = form.querySelector('.form-status');
     var button = form.querySelector('button[type=submit]');
+    function resetCaptcha() {
+      if (window.turnstile) {
+        try { window.turnstile.reset(); } catch (e) {}
+      }
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = true, emailBad = false, lines = [], details = {}, pick = '', trap = '';
+      var ok = true, emailBad = false, details = {}, pick = '', trap = '';
       form.querySelectorAll('[name]').forEach(function (f) {
         if (f.name === 'website') { trap = f.value; return; }
+        if (f.name === 'cf-turnstile-response') return;
         f.classList.remove('is-invalid');
         var v = (f.value || '').trim();
         var badEmail = f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
         var bad = (f.required && !v) || badEmail;
         if (bad) { f.classList.add('is-invalid'); ok = false; }
         if (badEmail) emailBad = true;
-        if (v) { lines.push((f.dataset.label || f.name) + ': ' + v); details[f.name] = v; }
+        if (v) details[f.name] = v;
         if ((f.name === 'service' || f.name === 'track') && v) pick = v;
       });
       if (!ok) {
@@ -457,37 +463,55 @@
       }
       if (trap) { status.textContent = 'Thanks! We will be in touch soon.'; form.reset(); return; } // bots
 
-      if (sb) {
-        button.disabled = true;
-        status.textContent = 'Sending...';
-        var row = {
-          form_type: form.dataset.type,
-          name: (details.name || '').slice(0, 200),
-          email: (details.email || '').slice(0, 320),
-          service: pick.slice(0, 200) || null,
-          message: (details.message || '').slice(0, 5000) || null,
-          details: details
-        };
-        sb.from('submissions').insert(row).then(function (res) {
-          button.disabled = false;
-          if (res.error) {
-            status.textContent = 'Sorry, we could not send that. Please email ' + CONTACT_EMAIL + '.';
-          } else {
-            status.textContent = 'Thank you! Your message has been received and we will contact you soon.';
-            form.reset();
-          }
-        }, function () {
-          button.disabled = false;
-          status.textContent = 'Network problem. Please try again or email ' + CONTACT_EMAIL + '.';
-        });
+      var tokenInput = form.querySelector('[name="cf-turnstile-response"]');
+      var token = tokenInput ? tokenInput.value : '';
+      if (!token) {
+        status.textContent = 'Please complete the verification below, then try again.';
         return;
       }
 
-      // Fallback while Supabase is not configured yet
-      var subject = form.dataset.subject + (pick ? ' - ' + pick : '');
-      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      status.textContent = 'Thanks! Opening your mail app...';
-      form.reset();
+      button.disabled = true;
+      status.textContent = 'Sending...';
+      fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form_type: form.dataset.type,
+          name: details.name || '',
+          email: details.email || '',
+          service: pick,
+          message: details.message || '',
+          website: trap,
+          details: details,
+          token: token
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      }).then(function (result) {
+        button.disabled = false;
+        if (result.ok) {
+          status.textContent = 'Thank you! Your message has been received and we will contact you soon.';
+          form.reset();
+          resetCaptcha();
+          return;
+        }
+        resetCaptcha();
+        if (result.data.error === 'captcha') {
+          status.textContent = 'Verification failed. Please complete the CAPTCHA again.';
+        } else if (result.data.error === 'rate') {
+          status.textContent = 'Too many attempts. Please wait a few minutes or email ' + CONTACT_EMAIL + '.';
+        } else if (result.data.error === 'validation') {
+          status.textContent = 'Please check your name and email address, then try again.';
+        } else {
+          status.textContent = 'Sorry, we could not send that. Please email ' + CONTACT_EMAIL + '.';
+        }
+      }, function () {
+        button.disabled = false;
+        resetCaptcha();
+        status.textContent = 'Network problem. Please try again or email ' + CONTACT_EMAIL + '.';
+      });
     });
   });
 })();

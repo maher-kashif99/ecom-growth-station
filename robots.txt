@@ -4,9 +4,8 @@
 User-agent: *
 Allow: /
 
-# Keep the private admin dashboard and account area out of search indexes
+# Keep the private account and workspace areas out of search indexes
 Disallow: /account
-Disallow: /purbana
 Disallow: /workspace
 
 # Internal documentation and database files are not public content

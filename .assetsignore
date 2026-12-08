@@ -16,4 +16,7 @@ vercel.json
 .assetsignore
 .gitignore
 wrangler.jsonc
+worker.js
+.dev.vars
+.dev.vars.*
 .wrangler/

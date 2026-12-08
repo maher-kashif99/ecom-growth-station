@@ -1,9 +1,15 @@
 {
   "name": "ecomgrowthstation",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
+  },
+  "vars": {
+    "SUPABASE_URL": "https://fnimrupmzofxpqhumsds.supabase.co",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZuaW1ydXBtem9meHBxaHVtc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTI0MjcsImV4cCI6MjEwODUyODQyN30.07rztYLgrnPzpaJiSZlnBTOnecOOiULWeegGErk2Frk"
   },
   "routes": [
     {
