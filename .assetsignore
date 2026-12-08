@@ -13,3 +13,6 @@ vercel.json
 .git/
 .env
 .assetsignore
+.gitignore
+wrangler.jsonc
+.wrangler/

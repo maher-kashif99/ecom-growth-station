@@ -17,6 +17,7 @@ Disallow: /SECURITY_CHECKLIST_2026.txt
 Disallow: /SEO_AUDIT_2026.txt
 Disallow: /nginx-security.conf
 Disallow: /vercel.json
+Disallow: /wrangler.jsonc
 
 # Sitemap location
 Sitemap: https://ecomgrowthstation.store/sitemap.xml

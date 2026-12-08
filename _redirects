@@ -27,5 +27,6 @@
 /vercel.json /404 302
 /.htaccess /404 302
 /.assetsignore /404 302
+/wrangler.jsonc /404 302
 /.git/* /404 302
 /.env /404 302

@@ -44,5 +44,5 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # Block internal/private files from the public deployment (SEC-001)
-RedirectMatch 404 ^/(?:README\.md|TECH_STACK_AND_IMPLEMENTATION\.md|SECURITY_CHECKLIST_2026\.txt|SEO_AUDIT_2026\.txt|nginx-security\.conf|vercel\.json|\.htaccess|\.assetsignore|\.env)$
+RedirectMatch 404 ^/(?:README\.md|TECH_STACK_AND_IMPLEMENTATION\.md|SECURITY_CHECKLIST_2026\.txt|SEO_AUDIT_2026\.txt|nginx-security\.conf|vercel\.json|wrangler\.jsonc|\.htaccess|\.assetsignore|\.env)$
 RedirectMatch 404 ^/(?:supabase|docs)/

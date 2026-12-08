@@ -40,6 +40,7 @@ ecom_growth_station/                 project root (served at domain root)
 ├── .htaccess                        Apache config (must stay at root)
 ├── nginx-security.conf              Nginx reference config
 ├── .assetsignore                    exclude private files from Cloudflare Workers assets
+├── wrangler.jsonc                   Cloudflare Worker config (assets + branded 404)
 ├── css/                             site stylesheets
 │   ├── style.css
 │   ├── account.css
@@ -83,10 +84,10 @@ ecom_growth_station/                 project root (served at domain root)
 
 These must remain in the project root and are intentionally NOT moved into folders:
 
-- **HTML pages** — the site uses clean URLs (e.g. `/services`, `/academy`) mapped by `vercel.json`, `_redirects`, `.htaccess` and `nginx-security.conf`. Moving pages into subfolders would break those routes unless every link and rewrite rule is also updated.
+- **HTML pages** — the site uses clean URLs (e.g. `/services`, `/academy`) mapped by `vercel.json`, `_redirects`, `.htaccess`, `nginx-security.conf` and `wrangler.jsonc`. Moving pages into subfolders would break those routes unless every link and rewrite rule is also updated.
 - **Favicons / `site.webmanifest` / `apple-touch-icon.png`** — browsers and crawlers expect these at the domain root.
 - **`robots.txt`, `sitemap.xml`, `llms.txt`** — standards expect them at root.
-- **`vercel.json`, `_headers`, `_redirects`, `.htaccess`, `nginx-security.conf`** — host configuration files are only read from the root.
+- **`vercel.json`, `_headers`, `_redirects`, `.htaccess`, `nginx-security.conf`, `wrangler.jsonc`** — host configuration files are only read from the root.
 - **Domain-verification files** (`yandex_*.html`, `0d072...txt`) — verification crawlers check them at root.
 
 ## What was reorganized

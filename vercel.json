@@ -9,7 +9,8 @@
     { "source": "/supabase/:path*", "destination": "/404", "permanent": false },
     { "source": "/docs/:path*", "destination": "/404", "permanent": false },
     { "source": "/nginx-security.conf", "destination": "/404", "permanent": false },
-    { "source": "/vercel.json", "destination": "/404", "permanent": false }
+    { "source": "/vercel.json", "destination": "/404", "permanent": false },
+    { "source": "/wrangler.jsonc", "destination": "/404", "permanent": false }
   ],
   "headers": [
     {
