@@ -7,6 +7,7 @@ SEO_AUDIT_2026.txt
 docs/
 supabase/
 email-templates/
+scripts/
 nginx-security.conf
 .htaccess
 vercel.json

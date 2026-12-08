@@ -73,6 +73,8 @@ ecom_growth_station/                 project root (served at domain root)
 │   └── README.md
 ├── supabase/                        database schema
 │   └── schema.sql
+├── scripts/                         local maintenance helpers (not deployed)
+│   └── push-both.ps1                push to the public and deployment repositories
 └── docs/                            documentation & reports
     ├── SECURITY_CHECKLIST_2026.txt
     ├── SEO_AUDIT_2026.txt
@@ -95,5 +97,6 @@ These must remain in the project root and are intentionally NOT moved into folde
 - `promo-slide.js` → `js/promo-slide.js` (script tag in `index.html` and the image path inside `promo-slide.js` were updated accordingly).
 - `SECURITY_CHECKLIST_2026.txt`, `SEO_AUDIT_2026.txt` → `docs/`.
 - Added `docs/STRUCTURE.md`.
+- Added `scripts/push-both.ps1`; block `scripts/` from public access like the other internal folders.
 
 All internal page links use clean URLs (no `.html`), so they continue to resolve as long as the HTML pages stay at root and the deployment rewrite config is present.

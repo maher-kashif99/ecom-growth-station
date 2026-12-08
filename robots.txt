@@ -12,6 +12,7 @@ Disallow: /workspace
 # Internal documentation and database files are not public content
 Disallow: /docs/
 Disallow: /supabase/
+Disallow: /scripts/
 Disallow: /README.md
 Disallow: /SECURITY_CHECKLIST_2026.txt
 Disallow: /SEO_AUDIT_2026.txt

@@ -22,6 +22,7 @@
 /SEO_AUDIT_2026.txt /404 302
 /supabase/* /404 302
 /docs/* /404 302
+/scripts/* /404 302
 /email-templates/README.md /404 302
 /nginx-security.conf /404 302
 /vercel.json /404 302
