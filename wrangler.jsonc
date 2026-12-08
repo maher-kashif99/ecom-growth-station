@@ -4,5 +4,11 @@
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "www.ecomgrowthstation.store/*",
+      "zone_name": "ecomgrowthstation.store"
+    }
+  ]
 }
